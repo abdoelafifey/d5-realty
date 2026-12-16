@@ -463,9 +463,9 @@ dialog .btn{width:100%;margin-top:24px}
 
 .credit:empty,figcaption:empty,#credit:empty{display:none!important}
 /* developer logos */
-.projects .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.projects .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1px;padding:1px}
 .projects .names[hidden]{display:none}
-.projects .names button{position:relative;aspect-ratio:8/5;padding:0;opacity:1;background:var(--sand);overflow:hidden;transition:background .35s}
+.projects .names button{position:relative;aspect-ratio:8/5;padding:0;opacity:1;background:var(--sand);box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:background .35s}
 .projects .names button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.1);opacity:.62;transition:opacity .35s,transform .8s var(--ease)}
 .projects .names button img.neg{filter:grayscale(1) invert(1) contrast(1.2);object-fit:contain}
 .projects .names .wm{font:400 clamp(24px,2.4vw,34px) Caslon,serif;opacity:.7}
