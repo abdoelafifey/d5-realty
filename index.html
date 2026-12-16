@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D5 Realty — Private Collection</title>
+<style>
+@font-face{font-family:Alta;src:url(https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/05/alta-regular.ttf);font-display:swap}
+@font-face{font-family:Av;font-weight:400;src:url(https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/05/Avenir-Regular.ttf);font-display:swap}
+:root{--teal:#0e2f2d;--ivory:#f4f0e8;--line:rgba(14,47,45,.18);--m:clamp(20px,4vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Av,Avenir,"Segoe UI",sans-serif;color:var(--teal);background:var(--ivory)}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 60%;animation:drift 14s cubic-bezier(.2,.6,.2,1) both}
+.veil{position:absolute;inset:0 0 50%;background:linear-gradient(rgba(244,240,232,.97),rgba(244,240,232,.9) 48%,rgba(244,240,232,0))}
+header{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:88px;margin:0 var(--m);border-bottom:1px solid var(--line);font-size:14px}
+nav{display:flex;gap:32px}
+.logo{font-family:Alta,"Cormorant Garamond",Georgia,serif;font-size:26px;letter-spacing:.14em;white-space:nowrap}
+.end{justify-self:end}
+.link{padding:6px 0;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .4s}
+.link:hover{background-size:100% 1px}
+h1{position:relative;margin:clamp(28px,6vh,68px) auto 0;padding:0 var(--m);max-width:1100px;text-align:center;font-family:Alta,"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(40px,5.4vw,82px);line-height:1.04;animation:rise 1.2s .2s cubic-bezier(.2,.7,.2,1) both}
+.bar{position:absolute;left:var(--m);right:var(--m);bottom:28px;display:flex;justify-content:space-between;align-items:center;gap:32px;padding:18px 18px 18px 28px;background:var(--ivory);animation:rise 1s .6s cubic-bezier(.2,.7,.2,1) both}
+.home b{display:block;font-family:Alta,Georgia,serif;font-weight:400;font-size:21px}
+.home span{font-size:13px;opacity:.7}
+form.find{display:flex;align-items:center;gap:20px}
+.field{display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line);padding-left:20px}
+.field span{font-size:12px;opacity:.65}
+select{border:0;background:transparent;font-size:15px;min-height:28px;cursor:pointer}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:54px;padding:0 26px;border:0;background:var(--teal);color:var(--ivory);cursor:pointer;white-space:nowrap;transition:background .3s}
+.cta:hover{background:#17504c}
+.cta svg{transition:transform .3s}.cta:hover svg{transform:translateX(4px)}
+:focus-visible{outline:2px solid #17706a;outline-offset:3px}
+dialog{margin:auto;width:min(440px,calc(100% - 32px));border:0;padding:36px;background:var(--ivory);color:var(--teal)}
+dialog::backdrop{background:rgba(8,28,27,.65)}
+dialog h2{font-family:Alta,Georgia,serif;font-weight:400;font-size:32px}
+dialog p{font-size:14px;line-height:1.6;margin:8px 0 20px;opacity:.75}
+dialog label{display:block;font-size:13px;margin-bottom:16px}
+dialog input{display:block;width:100%;height:44px;border:0;border-bottom:1px solid var(--line);background:transparent;font-size:16px}
+dialog .cta{width:100%}
+.close{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;background:none;cursor:pointer}
+.col{padding:clamp(96px,14vh,168px) var(--m)}
+.col>h2,.story h3{font-family:Alta,Georgia,serif;font-weight:400;line-height:1.08}
+.col>h2{font-size:clamp(36px,4.4vw,68px)}
+.col>p{margin-top:16px;max-width:44ch;line-height:1.7;opacity:.75}
+.story{margin-top:clamp(72px,11vh,136px);display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:28px;align-items:end}
+.story figure{overflow:hidden}
+.story img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.6,.2,1)}
+.story figure:hover img{transform:scale(1.03)}
+.story h3{font-size:clamp(28px,3vw,46px)}
+.place{font-size:14px;opacity:.65;margin-bottom:12px}
+.facts{display:flex;gap:32px;margin:24px 0 28px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+.facts b{display:block;font-family:Alta,Georgia,serif;font-weight:400;font-size:24px}
+.ghost{background:none;color:var(--teal);border:1px solid var(--teal)}
+.ghost:hover{color:var(--ivory);background:var(--teal)}
+.wide figure{grid-column:1/-1;height:min(78vh,44vw)}
+.wide .a{grid-column:1/6}.wide .b{grid-column:8/13}
+.wide .facts{margin-top:0}
+.left figure{grid-column:1/8;aspect-ratio:800/560}.left .a{grid-column:9/13}
+.right figure{grid-column:6/13;grid-row:1;aspect-ratio:800/590}.right .a{grid-column:1/5;grid-row:1}
+.js .story{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .story.in{opacity:1;transform:none}
+@media (max-width:760px){.story>*{grid-column:1/-1!important;grid-row:auto!important}.wide figure{height:auto;aspect-ratio:4/3}.facts{margin-bottom:20px}.story .cta{width:100%}}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (max-width:1100px){.bar{flex-direction:column;align-items:stretch;gap:14px;padding:18px}form.find{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field:first-child{border:0;padding:0}.cta{grid-column:1/-1}}
+@media (max-width:760px){nav{display:none}header{grid-template-columns:auto 1fr;height:72px}.logo{font-size:21px}h1{font-size:40px}.bar{left:12px;right:12px;bottom:12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <img class="photo" src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/02/Marassi-RedSea-Villa4.png" alt="Waterfront villa at Marassi Red Sea">
+  <div class="veil"></div>
+  <header>
+    <nav><a class="link" href="#collection">Collection</a><a class="link" href="#destinations">Destinations</a><a class="link" href="#advisor">The advisor</a></nav>
+    <a class="logo" href="#">D5 REALTY</a>
+    <a class="end link" href="#" data-open>Private enquiry</a>
+  </header>
+  <h1>Homes very few<br>will ever call theirs.</h1>
+  <div class="bar">
+    <div class="home"><b>The waterfront villa, Marassi Red Sea</b><span>Emaar Misr · 6 bedrooms · 539 m²</span></div>
+    <form class="find" id="find">
+      <label class="field"><span>Where</span><select id="where"><option>Red Sea</option><option>North Coast</option><option>Cairo</option><option>Dubai</option></select></label>
+      <label class="field"><span>Budget</span><select id="budget"><option>EGP 100M and above</option><option>EGP 60M – 100M</option><option>EGP 40M – 60M</option></select></label>
+      <button class="cta">Request a private viewing<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+    </form>
+  </div>
+</section>
+<section class="col" id="collection">
+<h2>The collection</h2>
+<p>A short list, chosen by hand. Prices are shared privately.</p>
+<article class="story wide"><figure><img loading="lazy" src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/07/Screenshot-2025-08-09-at-4.14.11-PM.png" alt="Infinity pool facing the sea at Soul by Emaar"></figure>
+<div class="a"><div class="place">Soul by Emaar</div><h3>A standalone villa<br>that opens to the sea.</h3></div>
+<div class="b"><div class="facts"><div><b>4</b>Bedrooms</div><div><b>3</b>Bathrooms</div><div><b>361</b>m²</div></div><button class="cta ghost" data-view="Standalone villa, Soul by Emaar">Arrange a viewing</button></div></article>
+<article class="story left"><figure><img loading="lazy" src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/07/c7114459-9aaf-4809-af77-380a2910da0a.jpg" alt="Townhouse garden and pool overlooking Cairo at The Peak"></figure>
+<div class="a"><div class="place">Uptown Cairo</div><h3>The Peak, above the city lights.</h3><div class="facts"><div><b>3</b>Bedrooms</div><div><b>3</b>Bathrooms</div><div><b>220</b>m²</div></div><button class="cta ghost" data-view="Townhouse, The Peak, Uptown Cairo">Arrange a viewing</button></div></article>
+<article class="story right"><figure><img loading="lazy" src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/09/Screenshot_2025-07-20_163500.png-1.png" alt="Lagoon pool and residences at Almaza Ras Soma"></figure>
+<div class="a"><div class="place">Almaza Ras Soma by Travco</div><h3>Mornings on the lagoon.</h3><div class="facts"><div><b>2</b>Bedrooms</div><div><b>2</b>Bathrooms</div><div><b>118</b>m²</div></div><button class="cta ghost" data-view="Chalet, Almaza Ras Soma">Arrange a viewing</button></div></article>
+</section>
+<dialog id="dlg">
+  <button class="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <form id="lead">
+    <h2>Your private viewing</h2>
+    <p id="sum">An advisor will contact you to arrange it.</p>
+    <label>Full name<input name="name" required autocomplete="name"></label>
+    <label>WhatsApp number<input name="phone" type="tel" required autocomplete="tel" pattern="[+0-9 ]{8,}"></label>
+    <button class="cta">Send request</button>
+  </form>
+</dialog>
+<script>
+const d=document.getElementById('dlg'),s=document.getElementById('sum');
+const open=t=>{s.textContent=t;d.showModal()};
+document.getElementById('find').onsubmit=e=>{e.preventDefault();open(document.getElementById('where').value+', '+document.getElementById('budget').value+'. An advisor will contact you to arrange it.')};
+document.querySelector('[data-open]').onclick=e=>{e.preventDefault();open('An advisor will contact you privately.')};
+d.querySelector('.close').onclick=()=>d.close();
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>open(b.dataset.view+'. An advisor will contact you to arrange it.'));
+if('IntersectionObserver'in window){document.documentElement.classList.add('js');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.story').forEach(x=>io.observe(x))}
+// Prototype only: connect this to the CRM before launch.
+document.getElementById('lead').onsubmit=e=>{e.preventDefault();e.target.innerHTML='<h2>Request preview</h2><p>This is a prototype, so nothing was sent.</p>'};
+</script>
+</body>
+</html>
