@@ -300,12 +300,53 @@ dialog .btn{width:100%;margin-top:24px}
 }
 @media(max-width:480px){.offices{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.abroad h2 .ln>span,.journey li::after{transform:none;transition:none}}
+.projects{--sand:#e9e2d5;background:var(--sand);color:var(--ink);padding:clamp(90px,15vh,170px) var(--pad) clamp(70px,11vh,130px)}
+.phead{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(24px,5vw,90px);align-items:end}
+.projects h2{font:400 clamp(38px,5.6vw,96px)/1.04 Caslon,serif;letter-spacing:-.012em}
+.projects h2 .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.projects h2 .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.projects h2 .ln:nth-child(2)>span{transition-delay:.09s}
+.projects h2.in .ln>span{transform:none}
+.phead p{color:#58625e;font-size:clamp(16px,1.4vw,20px);max-width:40ch}
+.projects h3{font:500 14px Figtree,sans-serif;color:#58625e}
+.now,.index{margin-top:clamp(56px,10vh,110px)}
+.now ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);margin:16px 0 0;padding:0}
+.now a{display:flex;flex-direction:column;height:100%;border-top:1px solid var(--ink);padding:18px 0 6px;color:inherit;text-decoration:none}
+.now b{font:400 clamp(26px,2.6vw,44px)/1.15 Caslon,serif}
+.now span{font-size:14px;color:#58625e;margin-top:6px}
+.now i{font-style:normal;font-size:14px;margin-top:22px}
+.now i::after{content:" →";display:inline-block;transition:transform .4s var(--ease)}
+.now a:hover i::after{transform:translateX(6px)}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:14px 0;font:500 15px Figtree,sans-serif;color:#58625e;cursor:pointer}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.projects .names{display:flex;flex-wrap:wrap;gap:4px clamp(18px,2.6vw,44px);margin-top:clamp(24px,4vh,44px);grid-template-columns:none}
+.projects .names[hidden]{display:none}
+.projects .names button{background:none;border:0;padding:6px 0;cursor:pointer;font:400 clamp(26px,3.5vw,58px)/1.2 Caslon,serif;color:var(--ink);opacity:.5;transition:opacity .35s,transform .8s var(--ease);text-align:left}
+.projects .names button:hover{opacity:.78}
+.projects .names button[aria-pressed=true]{opacity:1}
+.pick{display:flex;justify-content:space-between;align-items:center;gap:28px;margin-top:clamp(28px,5vh,56px);padding:28px 0;border-block:1px solid var(--line);min-height:150px}
+.pick h4{font:500 14px Figtree,sans-serif;color:#58625e;margin-bottom:8px}
+.pick p{font-size:clamp(17px,1.6vw,24px);max-width:52ch}
+.pick .btn{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:54px;padding:0 30px;text-decoration:none}
+.invest{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px;margin-top:clamp(56px,9vh,100px)}
+.invest h3{font:400 clamp(26px,2.6vw,40px)/1.2 Caslon,serif;color:var(--ink)}
+.invest p{color:#58625e;max-width:52ch}
+.invest a{color:inherit;padding:10px 0;text-underline-offset:5px}
+@media(max-width:860px){
+  .phead,.now ul{grid-template-columns:minmax(0,1fr)}
+  .now ul{gap:18px}
+  .now i{margin-top:12px}
+  .pick{flex-direction:column;align-items:stretch;min-height:0}
+  .projects .names button{padding:8px 0}
+}
+@media(prefers-reduced-motion:reduce){.projects h2 .ln>span{transform:none;transition:none}.now i::after{transition:none}}
 </style>
 </head>
 <body>
 <header id="top">
   <a class="logo" href="#top" aria-label="D5 Realty"><svg xmlns="http://www.w3.org/2000/svg" width="119" height="24" viewBox="0 0 119 24" fill="none"><path d="M10.8735 2.36697C11.4388 2.36697 11.9838 2.39755 12.5087 2.45872C13.0336 2.49949 13.6292 2.60143 14.2954 2.76453C14.9616 2.92763 15.5673 3.14169 16.1124 3.40673C16.6776 3.67176 17.2328 4.03874 17.7779 4.50765C18.3432 4.97655 18.8176 5.52701 19.2012 6.15902C19.5848 6.79103 19.8876 7.57594 20.1097 8.51376C20.3519 9.45158 20.4731 10.5015 20.4731 11.6636C20.4731 12.7441 20.362 13.7431 20.14 14.6606C19.9179 15.578 19.6252 16.3527 19.2618 16.9847C18.9186 17.6167 18.4845 18.1978 17.9596 18.7278C17.4347 19.2375 16.9199 19.6555 16.4152 19.9817C15.9105 20.2875 15.3351 20.5525 14.6891 20.7768C14.0431 21.001 13.4879 21.1641 13.0235 21.2661C12.5592 21.368 12.0444 21.4495 11.4791 21.5107C10.9139 21.5719 10.5202 21.6024 10.2981 21.6024C10.076 21.6024 9.82368 21.6024 9.54104 21.6024C9.48048 21.6024 9.4401 21.6024 9.41991 21.6024H3V2.36697H10.8735ZM9.38963 21.0826C10.2779 21.0826 11.1157 21.001 11.9031 20.8379C12.7106 20.6748 13.5081 20.369 14.2954 19.9205C15.0828 19.472 15.7591 18.9113 16.3243 18.2385C16.9098 17.5454 17.3741 16.6381 17.7173 15.5168C18.0807 14.3955 18.2624 13.1111 18.2624 11.6636C18.2624 10.2365 18.0706 8.98267 17.6871 7.90214C17.3035 6.80122 16.819 5.94495 16.2335 5.33333C15.6682 4.72171 14.9818 4.23242 14.1743 3.86544C13.3869 3.47808 12.64 3.22324 11.9334 3.10092C11.2268 2.97859 10.4899 2.91743 9.72274 2.91743H5.18035V21.0826H9.38963Z" fill="currentColor"></path><path d="M25.2849 9.92049C26.3145 9.92049 27.2735 10.0428 28.1618 10.2875C29.0501 10.5117 29.8475 10.8583 30.5541 11.3272C31.2607 11.7961 31.8159 12.4281 32.2196 13.2232C32.6436 14.0183 32.8556 14.9256 32.8556 15.945C32.8556 16.8828 32.684 17.7187 32.3408 18.4526C32.0178 19.1865 31.5938 19.7676 31.0689 20.1957C30.5642 20.6239 29.9686 20.9806 29.2822 21.2661C28.5958 21.5515 27.9397 21.7452 27.3139 21.8471C26.7082 21.949 26.1026 22 25.4969 22C24.6894 22 23.9323 21.9185 23.2257 21.7554C22.5191 21.5923 22.0144 21.4292 21.7116 21.2661L21.2573 21.0214V20.5321C21.3785 20.5933 21.5501 20.685 21.7721 20.8073C22.0144 20.9093 22.509 21.052 23.256 21.2355C24.003 21.3986 24.7499 21.4801 25.4969 21.4801C28.9693 21.4801 30.7055 19.6351 30.7055 15.945C30.7055 14.1713 30.1907 12.8053 29.1611 11.8471C28.1315 10.8889 26.8394 10.4098 25.2849 10.4098C24.6187 10.4098 24.003 10.4506 23.4377 10.5321C22.8724 10.5933 22.4787 10.6544 22.2567 10.7156L21.9236 10.8073V2.36697H31.7351V2.88685H24.1039V9.95107C24.4875 9.93068 24.8812 9.92049 25.2849 9.92049Z" fill="currentColor"></path><path d="M52.8733 21.6024H50.1479L43.1223 12.6728H41.7293V21.6024H39.549V2.36697C42.4157 2.36697 44.3336 2.36697 45.3027 2.36697C45.6862 2.36697 46.1001 2.39755 46.5443 2.45872C46.9884 2.51988 47.5032 2.6524 48.0887 2.85627C48.6943 3.06014 49.2293 3.32518 49.6936 3.65138C50.158 3.97757 50.5517 4.44648 50.8747 5.0581C51.2179 5.66972 51.3895 6.37309 51.3895 7.1682C51.3895 7.92253 51.2582 8.6055 50.9958 9.21713C50.7535 9.82875 50.4406 10.3282 50.057 10.7156C49.6936 11.0826 49.2394 11.3986 48.6943 11.6636C48.1694 11.9286 47.6748 12.1223 47.2105 12.2446C46.7461 12.367 46.2616 12.4689 45.7569 12.5505L52.8733 21.6024ZM41.7293 2.88685V12.1529H43.3646C45.2421 12.1529 46.6654 11.7961 47.6344 11.0826C48.6237 10.3486 49.1183 9.16616 49.1183 7.53517C49.1183 5.90418 48.6943 4.72171 47.8464 3.98777C46.9985 3.25382 45.767 2.88685 44.1519 2.88685H41.7293Z" fill="currentColor"></path><path d="M63.3045 2.88685H55.8247V11.2966H62.4869V11.8165H55.8247V21.0826H63.3045V21.6024H53.6443V2.36697H63.3045V2.88685Z" fill="currentColor"></path><path d="M78.6935 21.6024L75.423 13.8654H68.0037L64.6121 21.6024H63.9156L72.5461 2H72.7278L81.0253 21.6024H78.6935ZM68.246 13.3761H75.211L71.7891 5.30275L68.246 13.3761Z" fill="currentColor"></path><path d="M84.0154 21.0826H91.5861V21.6024H81.8351V2.36697H84.0154V21.0826Z" fill="currentColor"></path><path d="M101.362 2.36697V2.88685H95.4869V21.6024H93.3368V2.88685H87.462V2.36697H101.362Z" fill="currentColor"></path><path d="M115.425 2.36697H116L109.943 12.6116V21.6024H107.763V13.2232L101.616 2.36697H104.129L109.641 12.1223L115.425 2.36697Z" fill="currentColor"></path></svg></a>
-  <nav aria-label="Main"><a href="#collection">The Collection</a><a href="#finder">Destinations</a><a href="#advisor">Advisory</a></nav>
+  <nav aria-label="Main"><a href="#collection">The Collection</a><a href="#finder">Destinations</a><a href="#projects">New projects</a><a href="#advisor">Advisory</a></nav>
   <span class="mark" aria-hidden="true">The Private Collection</span>
   <div class="head-cta"><button class="btn" data-open><span>Private viewing</span></button></div>
 </header>
@@ -404,6 +445,20 @@ dialog .btn{width:100%;margin-top:24px}
   </div>
 </article>
   </div>
+</section>
+<section class="projects" id="projects">
+  <div class="phead">
+    <h2><span class="ln"><span>New projects,</span></span><span class="ln"><span>Egypt and Dubai.</span></span></h2>
+    <p>D5 Realty officially represents developers in both countries, with access to leading projects and pre-launch opportunities.</p>
+  </div>
+  <div class="now"><h3>Launching now</h3><ul><li><a href="https://wa.me/201044098577?text=Hello%20D5%20Realty%2C%20please%20send%20me%20the%20price%20list%20for%20Marassi%20Red%20Sea%20by%20Emaar%20Misr." target="_blank" rel="noopener"><b>Marassi Red Sea</b><span>Emaar Misr</span><i>Price list</i></a></li><li><a href="https://wa.me/201044098577?text=Hello%20D5%20Realty%2C%20please%20send%20me%20the%20price%20list%20for%20Marina%20Gate%20by%20Travco%20Properties." target="_blank" rel="noopener"><b>Marina Gate</b><span>Travco Properties</span><i>Price list</i></a></li><li><a href="https://wa.me/201044098577?text=Hello%20D5%20Realty%2C%20please%20send%20me%20the%20price%20list%20for%20Hacienda%20Ras%20El%20Hekma%20by%20Palm%20Hills." target="_blank" rel="noopener"><b>Hacienda Ras El Hekma</b><span>Palm Hills</span><i>Price list</i></a></li></ul></div>
+  <div class="index">
+    <div class="tabs" role="group" aria-label="Country"><button type="button" aria-pressed="true" data-c="eg">Egypt</button><button type="button" aria-pressed="false" data-c="ae">Dubai and UAE</button></div>
+    <div class="names" data-c="eg" data-l="Egypt"><button type="button" aria-pressed="true" data-p="Uptown Cairo, Mivida, Marassi, Soul, Cairo Gate, Belle Vie, Marassi Red Sea" style="--i:0">Emaar Misr</button><button type="button" aria-pressed="false" data-p="Ras El Hekma" style="--i:1">Modon</button><button type="button" aria-pressed="false" data-p="Almaza Bay North Coast, Almaza Bay Ras Soma, Makadina, Marina Gate" style="--i:2">Travco Properties</button><button type="button" aria-pressed="false" data-p="ZED East, ZED West, Solana, Silversands" style="--i:3">Ora</button><button type="button" aria-pressed="false" data-p="Palm Hills New Cairo, Palm Hills October, 97 Hills, Hacienda Red, White, West and Heneish, Hacienda Ras El Hekma" style="--i:4">Palm Hills</button><button type="button" aria-pressed="false" data-p="Swan Lake, HapTown, Little Venice, Swan Lake North Coast, Swan Lake Gouna" style="--i:5">Hassan Allam</button><button type="button" aria-pressed="false" data-p="Villette, Eastown, SODIC East, Caesar, Ogami, June" style="--i:6">SODIC</button><button type="button" aria-pressed="false" data-p="IL Monte Galala, Fouka Bay, Bloomfields, Rivers" style="--i:7">Tatweer Misr</button><button type="button" aria-pressed="false" data-p="Fifth Square, Mar Bay" style="--i:8">Al Marasem</button><button type="button" aria-pressed="false" data-p="El Gouna, Makadi Heights, O West, Taba Heights" style="--i:9">Orascom Development</button><button type="button" aria-pressed="false" data-p="The Waterway New Cairo, 5A, The Hub, W55, The Waterway 173 North Coast" style="--i:10">Waterway</button><button type="button" aria-pressed="false" data-p="Somabay, Red Sea" style="--i:11">Somabay</button><button type="button" aria-pressed="false" data-p="Stei8ht, One Ninety, Being, Zoya" style="--i:12">LMD</button></div>
+    <div class="names" data-c="ae" data-l="the UAE" hidden><button type="button" aria-pressed="true" data-p="Downtown Dubai, Dubai Marina, Dubai Hills Estate" style="--i:0">Emaar</button><button type="button" aria-pressed="false" data-p="Palm Jumeirah, Palm Jebel Ali, The World Islands, Jumeirah Village" style="--i:1">Nakheel</button><button type="button" aria-pressed="false" data-p="City Walk, Bluewaters, La Mer, Jumeirah Bay" style="--i:2">Meraas</button><button type="button" aria-pressed="false" data-p="Sobha Hartland, Sobha One" style="--i:3">Sobha Realty</button><button type="button" aria-pressed="false" data-p="DAMAC Hills, DAMAC Lagoons, Safa One" style="--i:4">DAMAC</button><button type="button" aria-pressed="false" data-p="JVC, Dubai Hills Estate, Palm Jumeirah" style="--i:5">Ellington</button><button type="button" aria-pressed="false" data-p="Business Bay, JVC" style="--i:6">Binghatti</button><button type="button" aria-pressed="false" data-p="Azizi Riviera, Venice, Sheikh Zayed Road" style="--i:7">Azizi</button><button type="button" aria-pressed="false" data-p="Hudayriyat Island" style="--i:8">Modon</button></div>
+    <div class="pick" aria-live="polite"><div><h4></h4><p></p></div><a class="btn" target="_blank" rel="noopener" href="#"><span>Get the price list on WhatsApp</span></a></div>
+  </div>
+  <div class="invest"><h3>Buying to invest?</h3><p>We help you identify property with stronger long-term value that fits your financial goals.</p><a href="https://wa.me/201044098577?text=Hello%20D5%20Realty%2C%20I%20am%20looking%20for%20a%20property%20to%20invest%20in.%20Can%20we%20talk%3F" target="_blank" rel="noopener">Talk to an advisor</a></div>
 </section>
 <section class="advisor" id="advisor">
   <div class="who">
@@ -692,6 +747,27 @@ void main(){
   const times=[...root.querySelectorAll('time')];
   const tick=()=>times.forEach(t=>t.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:t.dataset.tz}).format(new Date()));
   tick();setInterval(tick,15000);
+})();
+</script>
+<script>
+(()=>{
+  const root=document.getElementById('projects'), tabs=[...root.querySelectorAll('.tabs button')], lists=[...root.querySelectorAll('.names')];
+  const h=root.querySelector('.pick h4'), p=root.querySelector('.pick p'), a=root.querySelector('.pick a');
+  function choose(b){
+    const l=b.parentElement;
+    l.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    h.textContent=b.textContent+' projects'; p.textContent=b.dataset.p;
+    a.href='https://wa.me/201044098577?text='+encodeURIComponent(`Hello D5 Realty, please send me the price list for ${b.textContent} projects in ${l.dataset.l}.`);
+  }
+  lists.forEach(l=>l.addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(b)}));
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));
+    lists.forEach(l=>l.hidden=l.dataset.c!==t.dataset.c);
+    choose(root.querySelector(`.names[data-c="${t.dataset.c}"] [aria-pressed=true]`));
+  }));
+  choose(lists[0].querySelector('button'));
+  const h2=root.querySelector('h2');
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){h2.classList.add('in');o.disconnect()}},{rootMargin:'0px 0px -15% 0px'}).observe(h2);
 })();
 </script>
 </body>
