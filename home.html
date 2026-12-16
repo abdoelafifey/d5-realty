@@ -204,7 +204,28 @@ dialog .btn{width:100%;margin-top:24px}
 .send .btn{min-height:54px;padding:0 30px}
 .send .all{text-decoration:underline;text-underline-offset:4px;padding:8px 0}
 .send small{width:100%;font-size:12px;color:var(--muted)}
+
+.arrows{display:flex;justify-content:flex-end;gap:8px;margin-bottom:16px}
+.arrows button{width:48px;height:48px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:400 18px Figtree,sans-serif;cursor:pointer;transition:background .3s,color .3s,opacity .3s}
+.arrows button:hover:not(:disabled){background:var(--ink);color:var(--ivory)}
+.arrows button:disabled{opacity:.3;cursor:default}
+.finder:not([data-all]) .filters{position:relative;top:0}
+.finder:not([data-all]) .results{--g:clamp(12px,1.8vw,28px);display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scroll-padding-inline:var(--pad)}
+.finder:not([data-all]) .results::-webkit-scrollbar{display:none}
+.finder:not([data-all]) .unit{flex:0 0 calc((100% - 3 * var(--g)) / 3.3);scroll-snap-align:start}
+.finder[data-all] .arrows{display:none}
+.endc .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--deep);color:#f4f0e8;text-align:center;padding:20px}
+.endc .ph b{display:block;margin:0;padding:0;border:0;font:400 clamp(44px,5vw,80px)/1 Caslon,serif}
+.endc .ph em{font-style:normal;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.see{display:flex;justify-content:center;margin-top:clamp(36px,6vh,60px)}
+.see[hidden],.srail[hidden]{display:none}
+.see .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 40px;text-decoration:none}
+.finder:not([data-all]) .f-more{display:none}
+@media(max-width:1100px){.finder:not([data-all]) .unit{flex-basis:calc((100% - 2 * var(--g)) / 2.3)}}
 @media(max-width:860px){
+  .arrows{display:none}
+  .finder:not([data-all]) .unit{flex-basis:74%}
+  .see .btn{width:100%}
   .fhead{grid-template-columns:minmax(0,1fr);gap:14px}
   .dests{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
   .dests button,.dests button[aria-pressed=true]{flex:0 0 66%;max-width:300px;aspect-ratio:3/4;scroll-snap-align:start}
@@ -555,9 +576,25 @@ select[data-dd]{position:absolute!important;width:1px!important;height:1px!impor
   header{transition:color .35s,background .35s,transform .5s var(--ease)}
   .nav-off header{transform:translateY(-101%)}
   .filters{transition:top .5s var(--ease)}
-  .nav-off .filters{top:0}
+  .nav-off .finder[data-all] .filters{top:0}
   .btn:active,.unit:active,.post:active,.dd-btn:active,.dests button:active{transform:scale(.97)}
   .btn,.unit,.post,.dests button{-webkit-tap-highlight-color:transparent;transition:transform .25s var(--ease)}
+  .finder,.projects,.advisor,.talks,.sell{padding-top:64px;padding-bottom:56px}
+  .finder[data-all]{padding-top:calc(var(--head) + 24px)}
+  .fhead,.thead{margin-bottom:28px}
+  .collection .opening{min-height:0;height:auto;padding-top:64px;padding-bottom:36px}
+  .send{margin-top:32px;padding-top:24px}
+  .endc{display:flex;flex-direction:column}
+  .endc .ph{flex:1;aspect-ratio:auto}
+  .launch{margin-top:32px}
+  .portrait{height:min(52svh,440px);width:auto;aspect-ratio:581/726;margin-inline:auto}
+  .says,.services{margin-top:48px}
+  .scene{height:78svh;min-height:500px}
+  .journey{margin-top:40px}
+  .abroad{padding-bottom:56px}
+  .sl-flow{margin-top:36px}
+  .sl-ask{margin-top:48px;padding-top:36px}
+  .journal{margin-top:36px}
 }
 @media(max-width:860px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
   .mo .unit.new{animation:none}
@@ -569,7 +606,7 @@ select[data-dd]{position:absolute!important;width:1px!important;height:1px!impor
   .mo .projects .launch{margin-inline:calc(var(--pad) * -1 + 8px)}
   .mo .journey{display:flex;gap:16px;width:max-content;margin-top:0;align-items:start}
   .mo .journey li{width:78vw;max-width:420px}
-  .mo .journey figure{clip-path:none;aspect-ratio:1;max-height:44svh;width:100%}
+  .mo .journey figure{clip-path:none;aspect-ratio:auto;height:50svh;width:100%}
   .mo .journey img{transform:none}
   .mo .jwrap{display:flex;flex-direction:column;justify-content:center;min-height:100svh;overflow:hidden;padding:var(--head) var(--pad) 24px}
   .mo .jbar{height:2px;background:var(--line);margin-top:28px}
@@ -577,7 +614,7 @@ select[data-dd]{position:absolute!important;width:1px!important;height:1px!impor
   .mo .abroad{padding:0 0 20px}
   .mo .scene{margin-inline:0}
   .mo .lcard,.mo .lcard>img,.mo .sl-steps li,.mo .screen,.mo .media .frame img{transition-property:opacity,visibility}
-  .mo .sl-steps li{position:sticky;top:calc(var(--head) + 10px);margin-bottom:40px;min-height:min(520px,calc(100svh - var(--head) - 40px));justify-content:flex-start;background:#16312f;border-radius:22px;padding:14px 18px 24px;transform-origin:50% 0;box-shadow:0 -12px 30px rgba(0,0,0,.35)}
+  .mo .sl-steps li{position:sticky;top:calc(var(--head) + 10px);margin-bottom:24px;justify-content:flex-start;background:#16312f;border-radius:22px;padding:14px 18px 24px;transform-origin:50% 0;box-shadow:0 -12px 30px rgba(0,0,0,.35)}
   .mo .sl-steps li:nth-child(2){top:calc(var(--head) + 20px)}
   .mo .sl-steps li:nth-child(3){top:calc(var(--head) + 30px)}
   .mo .sl-steps li:nth-child(4){top:calc(var(--head) + 40px)}
@@ -626,16 +663,20 @@ select[data-dd]{position:absolute!important;width:1px!important;height:1px!impor
 <section class="finder" id="finder">
   <div class="fhead">
     <h2><span class="ln"><span>Where would you</span></span><span class="ln"><span>like to live?</span></span></h2>
-    <p>All 160 listings on D5 Realty, here. Choose a place, then narrow it down.</p>
+    <p>Choose a place, then narrow it down.</p>
   </div>
   <div class="dests" role="group" aria-label="Place"><button type="button" data-p="0" aria-pressed="true"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/06/RFr66daEVDxh2BjDhCaQDo0PJ6LIr7.jpg" alt="" loading="lazy"><span class="t-n">All Egypt</span><span class="t-c">160 listings</span></button><button type="button" data-p="1" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/06/eMfVQEbF4yNdTupPKd59TgsSjetB7F-scaled.jpg" alt="" loading="lazy"><span class="t-n">North Coast</span><span class="t-c">55 listings</span></button><button type="button" data-p="2" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/08/500_a.png" alt="" loading="lazy"><span class="t-n">New Cairo</span><span class="t-c">27 listings</span></button><button type="button" data-p="3" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/spendia.jpeg" alt="" loading="lazy"><span class="t-n">Uptown Cairo</span><span class="t-c">27 listings</span></button><button type="button" data-p="4" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/07/r11.png" alt="" loading="lazy"><span class="t-n">West Cairo</span><span class="t-c">32 listings</span></button><button type="button" data-p="5" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/LUXURY-CABANAS-MARASSI-RED-SEA-scaled.png" alt="" loading="lazy"><span class="t-n">Red Sea</span><span class="t-c">19 listings</span></button></div>
   <form class="filters"><div class="ff"><span>Budget</span><select name="budget" data-dd aria-label="Budget"><option value="">Any budget</option><option value="1">Under EGP 20M</option><option value="2">EGP 20M to 40M</option><option value="3">EGP 40M to 100M</option><option value="4">Over EGP 100M</option></select></div><div class="ff"><span>Home</span><select name="type" data-dd aria-label="Home"><option value="">Any home</option><option value="0">Standalone villa</option><option value="1">Twin house</option><option value="2">Townhouse</option><option value="3">Apartment</option><option value="4">Chalet</option><option value="5">Duplex</option><option value="6">Loft</option><option value="7">Penthouse</option><option value="8">Mixed projects</option></select></div><div class="ff"><span>Bedrooms</span><select name="beds" data-dd aria-label="Bedrooms"><option value="">Any</option><option value="2">2 or more</option><option value="3">3 or more</option><option value="4">4 or more</option><option value="5">5 or more</option></select></div><div class="ff"><span>Sort by</span><select name="sort" data-dd aria-label="Sort by"><option value="hi">Highest price</option><option value="lo">Lowest price</option><option value="big">Largest first</option></select></div><p class="f-count" aria-live="polite"></p></form>
-  <div class="results"></div>
+  <div class="srail">
+    <div class="arrows"><button type="button" class="prev" aria-label="Previous homes">←</button><button type="button" class="next" aria-label="Next homes">→</button></div>
+    <div class="results"></div>
+  </div>
   <div class="empty" hidden><p>Nothing listed matches that yet.</p><button type="button" class="btn reset"><span>Clear the filters</span></button></div>
   <div class="f-more"><button type="button" class="btn more-btn" style="--fill:var(--deep);--fill-ink:var(--ivory)"><span></span></button><div class="shown"><i></i></div></div>
+  <div class="see"><a class="btn see-all" href="listings.html" style="--fill:var(--ink);--fill-ink:var(--ivory)"><span></span></a></div>
   <div class="send">
     <a class="btn wa" target="_blank" rel="noopener" style="--fill:var(--deep);--fill-ink:var(--ivory)"><span>Send me these on WhatsApp</span></a>
-    <a class="all" target="_blank" rel="noopener"></a>
+    
     <small>Prices as listed on d5realty.com on 16 December 2026. Photos from each listing.</small>
   </div>
 </section>
@@ -1005,7 +1046,8 @@ void main(){
   const TY=['Standalone villa','Twin house','Townhouse','Apartment','Chalet','Duplex','Loft','Penthouse','Several home types'];
   const root=document.getElementById('finder'), tiles=[...root.querySelectorAll('[data-p]')], f=root.querySelector('.filters'), out=root.querySelector('.results');
   const sel=n=>f.querySelector(`[name=${n}]`);
-  const moreBtn=root.querySelector('.more-btn'), bar=root.querySelector('.shown i'), empty=root.querySelector('.empty'), count=root.querySelector('.f-count'), wa=root.querySelector('.wa'), all=root.querySelector('.all');
+  const moreBtn=root.querySelector('.more-btn'), bar=root.querySelector('.shown i'), empty=root.querySelector('.empty'), count=root.querySelector('.f-count'), wa=root.querySelector('.wa'), seeAll=root.querySelector('.see-all');
+  const ALL=root.hasAttribute('data-all'), RAIL=8, prev=root.querySelector('.prev'), next=root.querySelector('.next');
   let p=0, shown=0, list=[];
   const small=matchMedia('(max-width:860px)');
   const band=k=>k<20000?'1':k<40000?'2':k<100000?'3':'4';
@@ -1015,16 +1057,18 @@ void main(){
   const card=(r,i)=>{const [slug,name,area,t,beds,bua,k,img,,proj]=r;
     const line=[TY[t],area].filter(Boolean).join(' · '), spec=proj?'New homes in this project':[beds?beds+' bed':'',bua?bua+' m²':''].filter(Boolean).join(' · ');
     return `<a class="unit new" style="--i:${i}" href="https://d5realty.com/properties/${slug}/" target="_blank" rel="noopener"><span class="ph"><img src="${U}${encodeURI(img)}" alt="${esc(TY[t]+' in '+name)}" loading="lazy"></span><h3>${esc(name)}</h3><p>${esc(line)}</p><p>${spec}</p><b>${proj?'From ':''}${money(k)}</b></a>`};
-  const step=()=>small.matches?8:9, first=()=>list.length<=8?list.length:6;
+  const step=()=>small.matches?8:9, first=()=>!ALL?Math.min(RAIL,list.length):list.length<=12?list.length:small.matches?8:12;
   function more(n){
     const add=list.slice(shown,shown+n);
     out.insertAdjacentHTML('beforeend',add.map(card).join(''));
     shown+=add.length;
     const left=list.length-shown;
-    moreBtn.hidden=!left; moreBtn.firstElementChild.textContent=`Show ${Math.min(left,step())} more (${left} left)`;
-    bar.parentElement.hidden=!list.length; bar.style.transform=`scaleX(${list.length?shown/list.length:0})`;
+    moreBtn.hidden=!ALL||!left; moreBtn.firstElementChild.textContent=`Show ${Math.min(left,step())} more (${left} left)`;
+    bar.parentElement.hidden=!ALL||!list.length; bar.style.transform=`scaleX(${list.length?shown/list.length:0})`;
     root.dispatchEvent(new CustomEvent('cards'));
   }
+  const query=()=>{const q=new URLSearchParams();if(p)q.set('p',p);['budget','type','beds'].forEach(n=>sel(n).value&&q.set(n,sel(n).value));if(sel('sort').value!=='hi')q.set('sort',sel('sort').value);return q.toString()?'?'+q:''};
+  const ends=()=>{prev.disabled=out.scrollLeft<4;next.disabled=out.scrollLeft>out.scrollWidth-out.clientWidth-4};
   function draw(){
     list=R.filter(r=>match(r));
     const s=sel('sort').value;
@@ -1033,12 +1077,22 @@ void main(){
     tiles.forEach((el,i)=>el.setAttribute('aria-pressed',i===p));
     out.innerHTML=''; shown=0; more(first());
     empty.hidden=!!list.length;
+    seeAll.parentElement.hidden=ALL||!list.length;
+    const total=list.length===R.length?`all ${R.length} listings`:list.length===1?'this listing':`all ${list.length} listings`;
+    seeAll.firstElementChild.textContent='See '+total;seeAll.href='listings.html'+query();
+    if(!ALL){
+      if(list.length>RAIL) out.insertAdjacentHTML('beforeend',`<a class="unit endc new" style="--i:${RAIL}" href="listings.html${query()}"><span class="ph"><b>+${list.length-RAIL}</b><em>See ${total}</em></span></a>`);
+      out.scrollLeft=0;requestAnimationFrame(ends);
+    } else history.replaceState(null,'',location.pathname+query()+location.hash);
     count.textContent=list.length+(list.length===1?' listing':' listings');
     const words=['type','budget','beds'].map(n=>sel(n).value?sel(n).selectedOptions[0].text.toLowerCase()+(n==='beds'?' bedrooms':''):'').filter(Boolean).join(', ');
     wa.href='https://wa.me/201044098577?text='+encodeURIComponent(`Hello D5 Realty, please send me your listings${p?' '+PLACE[p]:''}${words?' ('+words+')':''}.`);
-    all.href='https://d5realty.com/'+(p?AREA[p]:'listings/'); all.textContent=p?'See this area on d5realty.com':'See the full listings page';
     f.querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('dd:sync')));
   }
+  out.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);
+  [prev,next].forEach((b,i)=>b.addEventListener('click',()=>out.scrollBy({left:(i?1:-1)*out.clientWidth*.82,behavior:'smooth'})));
+  if(ALL){const q=new URLSearchParams(location.search);p=Math.min(5,Math.max(0,+q.get('p')||0));
+    ['budget','type','beds','sort'].forEach(n=>{const v=q.get(n);if(v&&[...sel(n).options].some(o=>o.value===v))sel(n).value=v});}
   tiles.forEach((el,i)=>el.addEventListener('click',()=>{p=i;draw();
     if(!R.some(r=>match(r))){sel('budget').value='';sel('type').value='';sel('beds').value='';draw()}
     if(small.matches)el.parentElement.scrollTo({left:el.offsetLeft-el.parentElement.offsetLeft-parseFloat(getComputedStyle(el.parentElement).paddingLeft),behavior:'smooth'})}));
@@ -1271,6 +1325,9 @@ void main(){
     // selling: each step stacks on the one before
     const st=q('.sl-steps li');
     st.forEach((li,i)=>{const next=st[i+1];if(next)gsap.to(li,{scale:.93,ease:'none',scrollTrigger:{trigger:next,start:'top 80%',end:'top 22%',scrub:true}})});
+    const even=()=>{st.forEach(li=>li.style.minHeight='');const m=Math.max(...st.map(li=>li.offsetHeight));st.forEach(li=>li.style.minHeight=m+'px')};
+    even();ScrollTrigger.addEventListener('refreshInit',even);
+    clean.push(()=>{ScrollTrigger.removeEventListener('refreshInit',even);st.forEach(li=>li.style.minHeight='')});
     // films and articles
     gsap.from('.screen',{scale:.88,borderRadius:28,ease:'none',scrollTrigger:{trigger:'.screen',start:'top 95%',end:'top 35%',scrub:true}});
     gsap.from('.post',{opacity:0,x:60,stagger:.12,duration:.8,ease:'expo.out',scrollTrigger:{trigger:'.journal',start:'top 85%'}});
