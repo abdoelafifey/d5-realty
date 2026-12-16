@@ -172,6 +172,8 @@ dialog .btn{width:100%;margin-top:24px}
 precision highp float;
 uniform sampler2D u;uniform float t;varying vec2 v;
 const vec2 S=vec2(1600.,801.);
+/* blue sky or white cloud, never a grey window frame */
+float skyish(vec3 c){return max(smoothstep(.04,.1,c.b-c.r),smoothstep(.78,.86,min(c.r,c.g)));}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   float a=fract(sin(dot(i,vec2(127.1,311.7)))*43758.5),b=fract(sin(dot(i+vec2(1,0),vec2(127.1,311.7)))*43758.5),
         c=fract(sin(dot(i+vec2(0,1),vec2(127.1,311.7)))*43758.5),d=fract(sin(dot(i+vec2(1,1),vec2(127.1,311.7)))*43758.5);
@@ -183,17 +185,24 @@ void main(){
   float sky=smoothstep(150.,175.,p.y)*(1.-smoothstep(326.,337.,p.y));
   float sea=smoothstep(337.,343.,p.y)*(1.-smoothstep(372.,381.,p.y));
   vec3 base=tex(p);
-  float glass=step(70.,p.x)*step(p.x,1040.);
+  /* the glass openings; nothing is ever sampled from outside its own pane */
+  vec2 pane=vec2(0.);
+  if(p.x>76.&&p.x<224.)pane=vec2(76.,224.);
+  else if(p.x>422.&&p.x<600.)pane=vec2(422.,600.);
+  else if(p.x>632.&&p.x<1020.)pane=vec2(632.,1020.);
+  float glass=pane.y>0.?smoothstep(pane.x,pane.x+5.,p.x)*(1.-smoothstep(pane.y-5.,pane.y,p.x)):0.;
   /* clouds drift: only where both the pixel and its source are open sky */
   if(sky*glass>0.){
-    vec2 d=p+vec2(26.*sin(t*.09)+5.*(n(p*.012+t*.05)-.5),3.*(n(p*.02-t*.06)-.5));
+    vec2 d=p+vec2(20.*sin(t*.09)+5.*(n(p*.012+t*.05)-.5),3.*(n(p*.02-t*.06)-.5));
+    d.x=clamp(d.x,pane.x+4.,pane.y-4.);
     vec3 s=tex(d);
-    float open=smoothstep(.45,.62,base.b)*smoothstep(.45,.62,s.b)*step(-.03,base.b-base.r)*step(-.03,s.b-s.r);
+    float open=skyish(base)*skyish(s);
     q=mix(q,d,sky*glass*open);
   }
   /* rolling water */
   float water=sea*glass*bluish(base);
-  q+=water*vec2(5.*sin(p.y*.55-t*1.7+n(p*.03)*4.),2.2*sin(p.x*.045+t*1.9+n(p*vec2(.02,.1))*5.));
+  if(water>0.)q.x=clamp(q.x+water*5.*sin(p.y*.55-t*1.7+n(p*.03)*4.),pane.x+2.,pane.y-2.);
+  q.y+=water*2.2*sin(p.x*.045+t*1.9+n(p*vec2(.02,.1))*5.);
   /* curtain: the hem moves most */
   float cur=smoothstep(1140.,1175.,p.x)*(1.-smoothstep(1262.,1296.,p.x))*(1.-smoothstep(505.,520.,p.y))*smoothstep(70.,500.,p.y);
   q.x+=cur*(7.*sin(p.y*.011-t*1.25)+3.*sin(p.y*.029-t*2.1));
