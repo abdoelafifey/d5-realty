@@ -42,7 +42,7 @@ h1 .ln>span{display:inline-block;white-space:nowrap;transform:translateY(108%);a
 .window{position:absolute;inset:0;clip-path:inset(var(--t,46vh) var(--s,14vw) 0 var(--s,14vw));background:#cfc7b8}
 .window .pic{position:absolute;inset:0;animation:open 1.5s .25s var(--ease) both}
 @keyframes open{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
-.window img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(var(--z,1.12));transform-origin:50% 40%}
+.window img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:translateY(var(--y,46vh)) scale(var(--z,1.06));transform-origin:50% 0}
 .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,20,20,.78),rgba(8,20,20,.18) 40%,rgba(8,20,20,0) 62%);opacity:var(--p,0)}
 
 .cap{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) * .8 + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:32px;color:#fff;z-index:4;opacity:0;transform:translateY(28px);visibility:hidden}
@@ -86,6 +86,7 @@ dialog .btn{width:100%;margin-top:24px}
 .static h1,.static .lead{position:static;transform:none}
 .static .lead{margin:16px var(--pad) 32px}
 .static .window{position:relative;overflow:hidden;clip-path:none;height:78vh;min-height:520px}
+.static .window img{transform:none}
 .static .shade{opacity:1}
 .static .cap{opacity:1;visibility:visible;transform:none}
 .static .credit{display:none}
@@ -180,7 +181,8 @@ dialog .btn{width:100%;margin-top:24px}
     const c=clamp((raw-.56)/.22);          /* caption arrives */
     win.style.setProperty('--t',(m.top*(1-p))+'px');
     win.style.setProperty('--s',(m.side*(1-p))+'px');
-    img.style.setProperty('--z',1.12-.12*p);
+    img.style.setProperty('--z',1.06-.06*p);
+    img.style.setProperty('--y',(m.top*(1-p))+'px');   /* keep the sea and sky inside the window */
     win.style.setProperty('--p',p);
 
     /* headline shrinks into the header, then hands over to the one-line mark */
