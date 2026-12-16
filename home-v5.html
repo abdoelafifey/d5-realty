@@ -287,17 +287,29 @@ void main(){
     g.door=r||{x:W/2,y:H/2,rw:8,rh:8};
     g.max=Math.max(W/g.door.rw,H/g.door.rh)*1.15;
   }
-  function paintWater(t){
-    const w=water.width,h=water.height;
-    wx.clearRect(0,0,w,h);
-    if(!plate.naturalWidth){const gr=wx.createLinearGradient(0,h*.25,0,h*.8);gr.addColorStop(0,'#7fc4cf');gr.addColorStop(1,'#0e5a63');wx.fillStyle=gr;wx.fillRect(0,0,w,h);return}
-    const iw=plate.naturalWidth,ih=plate.naturalHeight,k=Math.max(w/iw,h/ih)*(1.16+.04*Math.sin(t*.12));
-    const ox=Math.min(0,Math.max(w-iw*k,w/2-iw*k*(.52+.03*Math.sin(t*.09)))), oy=Math.min(0,Math.max(h-ih*k,h/2-ih*k*.5));
-    const rows=90, sh=ih/rows;
-    for(let i=0;i<rows;i++){           /* each strip sways a little: the water moves */
-      const amp=(1+3*i/rows)*(w/900), dx=Math.sin(i*.55+t*1.7)*amp+Math.sin(i*1.3-t*1.1)*amp*.5;
-      wx.drawImage(plate,0,i*sh,iw,sh,ox+dx-6,oy+i*sh*k,iw*k+12,sh*k+1);
+  /* open water only, cut from the aerial picture: no land, so the letters read as sea */
+  const SRC={x:560,y:455,w:900,h:265};
+  const glints=Array.from({length:110},(_,i)=>{const r=n=>{const v=Math.sin(i*127.1+n*311.7)*43758.5453;return v-Math.floor(v)};return{x:r(1),y:r(2),s:r(3),f:1+r(4)*2.2,o:r(5)*6.28}});
+  function paintWater(t,grow){
+    const w=water.width,h=water.height,q=w/g.W;
+    wx.globalCompositeOperation='source-over';wx.globalAlpha=1;
+    const band=Math.min(h,(g.lines.length*g.size*.9+g.size*.3)*q), bh=band+(h-band)*grow, top=(h-bh)/2;
+    wx.fillStyle='#14555a';wx.fillRect(0,0,w,h);
+    if(plate.naturalWidth){
+      const k=Math.max(w/SRC.w,bh/SRC.h)*1.08, dw=SRC.w*k, dh=SRC.h*k;
+      const ox=(w-dw)/2+Math.sin(t*.13)*dw*.025, oy=top+(bh-dh)/2;
+      const rows=80, sh=SRC.h/rows;
+      for(let i=0;i<rows;i++){           /* each strip sways a little: the water moves */
+        const amp=(1.5+4*i/rows)*(w/900), dx=Math.sin(i*.55+t*1.7)*amp+Math.sin(i*1.3-t*1.1)*amp*.5;
+        wx.drawImage(plate,SRC.x,SRC.y+i*sh,SRC.w,sh,ox+dx,oy+i*sh*k,dw,sh*k+1);
+      }
+      wx.globalCompositeOperation='multiply';wx.fillStyle='#8ccfe0';wx.fillRect(0,0,w,h);
     }
+    wx.globalCompositeOperation='lighter';wx.fillStyle='#d9fbff';
+    for(const d of glints){const a=Math.pow(Math.max(0,Math.sin(t*d.f+d.o)),6);if(a<.05)continue;
+      const x=d.x*w,y=top+d.y*bh,r=(1+d.s*2.6)*q*1.3*a;
+      wx.globalAlpha=a;wx.fillRect(x-r*2.6,y-r*.18,r*5.2,r*.36);wx.fillRect(x-r*.18,y-r*1.5,r*.36,r*3)}
+    wx.globalAlpha=1;
   }
   function paintGate(ms){
     requestAnimationFrame(paintGate);
@@ -318,7 +330,7 @@ void main(){
     /* sea inside the letters, giving way to the living room as we pass through */
     const fade=1-clamp((p-.3)/.45);
     if(fade>0){
-      paintWater(ms/1000);
+      paintWater(ms/1000,clamp(p*3));
       cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='destination-over';cx.globalAlpha=fade;
       cx.drawImage(water,0,0,cv.width,cv.height);
     }
