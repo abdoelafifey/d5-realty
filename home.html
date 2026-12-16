@@ -1303,13 +1303,15 @@ void main(){
   fab.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z"/></svg>WhatsApp';
   document.body.appendChild(fab);
   const small=matchMedia('(max-width:860px)'), closing=document.getElementById('closing');
+  const own=document.querySelector('#finder:not([data-all]) .send .btn');
+  const covers=()=>{if(!own)return false;const r=own.getBoundingClientRect();return r.bottom>innerHeight-96&&r.top<innerHeight};
   let last=scrollY,wait=false;
   const nav=()=>{wait=false;const y=Math.max(0,scrollY),d=y-last;
     bar.style.transform=`scaleX(${Math.min(1,y/(de.scrollHeight-innerHeight||1))})`;
     const past=y>innerHeight*1.2;
     if(Math.abs(d)>6){de.classList.toggle('nav-off',small.matches&&past&&d>0);last=y}
     if(!past)de.classList.remove('nav-off');
-    fab.classList.toggle('show',de.classList.contains('nav-off')&&closing.getBoundingClientRect().top>innerHeight*.6)};
+    fab.classList.toggle('show',de.classList.contains('nav-off')&&closing.getBoundingClientRect().top>innerHeight*.6&&!covers())};
   addEventListener('scroll',()=>{if(!wait){wait=true;requestAnimationFrame(nav)}},{passive:true});nav();
 
   if(!window.gsap||!window.ScrollTrigger)return;
