@@ -353,12 +353,50 @@ dialog .btn{width:100%;margin-top:24px}
   .projects .names button{padding:8px 0}
 }
 @media(prefers-reduced-motion:reduce){.projects h2 .ln>span{transform:none;transition:none}.lcard,.lcard>img,.more{transition:none}}
+.sell{--night:#101918;--soft:rgba(244,240,232,.66);--rule:rgba(244,240,232,.2);background:var(--night);color:#f4f0e8;padding:clamp(90px,15vh,170px) var(--pad) clamp(90px,14vh,160px)}
+.sl-head{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(24px,5vw,90px);align-items:end}
+.sell h2{font:400 clamp(38px,5.6vw,96px)/1.04 Caslon,serif;letter-spacing:-.012em}
+.sell h2 .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.sell h2 .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.sell h2 .ln:nth-child(2)>span{transition-delay:.09s}
+.sell h2.in .ln>span{transform:none}
+.sl-head p{color:var(--soft);font-size:clamp(16px,1.4vw,20px);max-width:40ch}
+.sl-flow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);margin-top:clamp(56px,10vh,110px);align-items:start}
+.sl-stage{position:sticky;top:100px;height:calc(100svh - 130px);overflow:hidden;background:#1c2a28}
+.sl-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);clip-path:inset(100% 0 0 0);transition:opacity 0s .9s,transform 2s var(--ease),clip-path 0s .9s}
+.sl-stage img.on{opacity:1;transform:none;clip-path:inset(0);z-index:1;transition:clip-path .9s var(--ease),transform 2s var(--ease)}
+.sl-stage>span{position:absolute;left:14px;bottom:12px;z-index:2;font-size:11px;color:#fff;text-shadow:0 0 8px rgba(0,0,0,.8)}
+.sl-steps{list-style:none;margin:0;padding:0}
+.sl-steps li{min-height:62svh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .5s}
+.sl-steps li.on{opacity:1}
+.sl-steps figure{display:none;margin:0}
+.sl-n{font:400 20px Caslon,serif;color:var(--soft);margin-bottom:10px}
+.sell .sl-steps h3{font:400 clamp(30px,3.4vw,58px)/1.12 Caslon,serif;margin-bottom:16px;color:#f4f0e8}
+.sl-steps p{color:var(--soft);font-size:clamp(16px,1.35vw,19px);max-width:38ch}
+.sl-ask{margin-top:clamp(90px,15vh,180px);border-top:1px solid var(--rule);padding-top:clamp(40px,7vh,80px)}
+.sl-line{font:400 clamp(30px,4.6vw,76px)/1.5 Caslon,serif;max-width:24ch}
+.sell select{appearance:none;-webkit-appearance:none;font:inherit;color:#f4f0e8;background:transparent;border:0;border-bottom:1px solid #f4f0e8;border-radius:0;padding:0 1em 0 0;line-height:1.15;cursor:pointer;max-width:100%;field-sizing:content;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f4f0e8' stroke-width='1.4'/%3E%3C/svg%3E") right .1em top 55%/.3em auto no-repeat}
+.sell option{color:#101918;background:#fff;font:16px Figtree,sans-serif}
+.sl-ask .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;margin-top:clamp(30px,5vh,52px);color:#f4f0e8;border-color:#f4f0e8;text-decoration:none}
+.sl-note{color:var(--soft);font-size:14px;margin-top:18px}
+@media(max-width:860px){
+  .sl-head{grid-template-columns:minmax(0,1fr)}
+  .sl-flow{grid-template-columns:minmax(0,1fr)}
+  .sl-stage{display:none}
+  .sl-steps li{min-height:0;opacity:1;margin-bottom:56px}
+  .sl-steps li:last-child{margin-bottom:0}
+  .sl-steps figure{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;margin-bottom:20px}
+  .sl-steps figure img{width:100%;height:100%;object-fit:cover;display:block}
+  .sl-steps figcaption{position:absolute;left:12px;bottom:10px;font-size:11px;color:#fff;text-shadow:0 0 8px rgba(0,0,0,.8)}
+  .sl-ask .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.sell h2 .ln>span{transform:none;transition:none}.sl-stage img,.sl-stage img.on{transform:none;clip-path:none;transition:none}}
 </style>
 </head>
 <body>
 <header id="top">
   <a class="logo" href="#top" aria-label="D5 Realty"><svg xmlns="http://www.w3.org/2000/svg" width="119" height="24" viewBox="0 0 119 24" fill="none"><path d="M10.8735 2.36697C11.4388 2.36697 11.9838 2.39755 12.5087 2.45872C13.0336 2.49949 13.6292 2.60143 14.2954 2.76453C14.9616 2.92763 15.5673 3.14169 16.1124 3.40673C16.6776 3.67176 17.2328 4.03874 17.7779 4.50765C18.3432 4.97655 18.8176 5.52701 19.2012 6.15902C19.5848 6.79103 19.8876 7.57594 20.1097 8.51376C20.3519 9.45158 20.4731 10.5015 20.4731 11.6636C20.4731 12.7441 20.362 13.7431 20.14 14.6606C19.9179 15.578 19.6252 16.3527 19.2618 16.9847C18.9186 17.6167 18.4845 18.1978 17.9596 18.7278C17.4347 19.2375 16.9199 19.6555 16.4152 19.9817C15.9105 20.2875 15.3351 20.5525 14.6891 20.7768C14.0431 21.001 13.4879 21.1641 13.0235 21.2661C12.5592 21.368 12.0444 21.4495 11.4791 21.5107C10.9139 21.5719 10.5202 21.6024 10.2981 21.6024C10.076 21.6024 9.82368 21.6024 9.54104 21.6024C9.48048 21.6024 9.4401 21.6024 9.41991 21.6024H3V2.36697H10.8735ZM9.38963 21.0826C10.2779 21.0826 11.1157 21.001 11.9031 20.8379C12.7106 20.6748 13.5081 20.369 14.2954 19.9205C15.0828 19.472 15.7591 18.9113 16.3243 18.2385C16.9098 17.5454 17.3741 16.6381 17.7173 15.5168C18.0807 14.3955 18.2624 13.1111 18.2624 11.6636C18.2624 10.2365 18.0706 8.98267 17.6871 7.90214C17.3035 6.80122 16.819 5.94495 16.2335 5.33333C15.6682 4.72171 14.9818 4.23242 14.1743 3.86544C13.3869 3.47808 12.64 3.22324 11.9334 3.10092C11.2268 2.97859 10.4899 2.91743 9.72274 2.91743H5.18035V21.0826H9.38963Z" fill="currentColor"></path><path d="M25.2849 9.92049C26.3145 9.92049 27.2735 10.0428 28.1618 10.2875C29.0501 10.5117 29.8475 10.8583 30.5541 11.3272C31.2607 11.7961 31.8159 12.4281 32.2196 13.2232C32.6436 14.0183 32.8556 14.9256 32.8556 15.945C32.8556 16.8828 32.684 17.7187 32.3408 18.4526C32.0178 19.1865 31.5938 19.7676 31.0689 20.1957C30.5642 20.6239 29.9686 20.9806 29.2822 21.2661C28.5958 21.5515 27.9397 21.7452 27.3139 21.8471C26.7082 21.949 26.1026 22 25.4969 22C24.6894 22 23.9323 21.9185 23.2257 21.7554C22.5191 21.5923 22.0144 21.4292 21.7116 21.2661L21.2573 21.0214V20.5321C21.3785 20.5933 21.5501 20.685 21.7721 20.8073C22.0144 20.9093 22.509 21.052 23.256 21.2355C24.003 21.3986 24.7499 21.4801 25.4969 21.4801C28.9693 21.4801 30.7055 19.6351 30.7055 15.945C30.7055 14.1713 30.1907 12.8053 29.1611 11.8471C28.1315 10.8889 26.8394 10.4098 25.2849 10.4098C24.6187 10.4098 24.003 10.4506 23.4377 10.5321C22.8724 10.5933 22.4787 10.6544 22.2567 10.7156L21.9236 10.8073V2.36697H31.7351V2.88685H24.1039V9.95107C24.4875 9.93068 24.8812 9.92049 25.2849 9.92049Z" fill="currentColor"></path><path d="M52.8733 21.6024H50.1479L43.1223 12.6728H41.7293V21.6024H39.549V2.36697C42.4157 2.36697 44.3336 2.36697 45.3027 2.36697C45.6862 2.36697 46.1001 2.39755 46.5443 2.45872C46.9884 2.51988 47.5032 2.6524 48.0887 2.85627C48.6943 3.06014 49.2293 3.32518 49.6936 3.65138C50.158 3.97757 50.5517 4.44648 50.8747 5.0581C51.2179 5.66972 51.3895 6.37309 51.3895 7.1682C51.3895 7.92253 51.2582 8.6055 50.9958 9.21713C50.7535 9.82875 50.4406 10.3282 50.057 10.7156C49.6936 11.0826 49.2394 11.3986 48.6943 11.6636C48.1694 11.9286 47.6748 12.1223 47.2105 12.2446C46.7461 12.367 46.2616 12.4689 45.7569 12.5505L52.8733 21.6024ZM41.7293 2.88685V12.1529H43.3646C45.2421 12.1529 46.6654 11.7961 47.6344 11.0826C48.6237 10.3486 49.1183 9.16616 49.1183 7.53517C49.1183 5.90418 48.6943 4.72171 47.8464 3.98777C46.9985 3.25382 45.767 2.88685 44.1519 2.88685H41.7293Z" fill="currentColor"></path><path d="M63.3045 2.88685H55.8247V11.2966H62.4869V11.8165H55.8247V21.0826H63.3045V21.6024H53.6443V2.36697H63.3045V2.88685Z" fill="currentColor"></path><path d="M78.6935 21.6024L75.423 13.8654H68.0037L64.6121 21.6024H63.9156L72.5461 2H72.7278L81.0253 21.6024H78.6935ZM68.246 13.3761H75.211L71.7891 5.30275L68.246 13.3761Z" fill="currentColor"></path><path d="M84.0154 21.0826H91.5861V21.6024H81.8351V2.36697H84.0154V21.0826Z" fill="currentColor"></path><path d="M101.362 2.36697V2.88685H95.4869V21.6024H93.3368V2.88685H87.462V2.36697H101.362Z" fill="currentColor"></path><path d="M115.425 2.36697H116L109.943 12.6116V21.6024H107.763V13.2232L101.616 2.36697H104.129L109.641 12.1223L115.425 2.36697Z" fill="currentColor"></path></svg></a>
-  <nav aria-label="Main"><a href="#collection">The Collection</a><a href="#finder">Destinations</a><a href="#projects">New projects</a><a href="#advisor">Advisory</a></nav>
+  <nav aria-label="Main"><a href="#collection">The Collection</a><a href="#finder">Destinations</a><a href="#projects">New projects</a><a href="#advisor">Advisory</a><a href="#sell">Sell</a></nav>
   <span class="mark" aria-hidden="true">The Private Collection</span>
   <div class="head-cta"><button class="btn" data-open><span>Private viewing</span></button></div>
 </header>
@@ -503,7 +541,22 @@ dialog .btn{width:100%;margin-top:24px}
   <ol class="journey"><li><figure><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/11/RasSoma1-scaled.png" alt="An evening terrace by the sea" loading="lazy"><figcaption>Developer’s visual</figcaption></figure><span class="n">1</span><h3>Tell us what you have in mind</h3><p>Your goals, your budget and your timeline. A WhatsApp message is enough to start.</p></li><li><figure><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/11/RAS-EL-HEKMA-NORTH-COAST-scaled.jpeg" alt="A living room in Ras El Hekma" loading="lazy"><figcaption>Developer’s visual</figcaption></figure><span class="n">2</span><h3>See it before you travel</h3><p>We shortlist homes for you. You explore them through remote viewings, property films and digital presentations.</p></li><li><figure><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/LUXURY-VILLA-MARASSI-RED-SEA-scaled.jpeg" alt="A family arriving at a villa in Marassi Red Sea" loading="lazy"><figcaption>Developer’s visual</figcaption></figure><span class="n">3</span><h3>From shortlist to purchase</h3><p>Our team guides you through each step. If you stay abroad, our property management can look after tenants, maintenance and daily running.</p></li></ol>
   <div class="offices"><div class="office"><h3>Cairo</h3><p class="time"><time data-tz="Africa/Cairo">&nbsp;</time><span>local time now</span></p><p class="addr">The Sierras, Uptown Cairo</p><a href="tel:+201044098577">+20 104 409 8577</a></div><div class="office"><h3>Dubai</h3><p class="time"><time data-tz="Asia/Dubai">&nbsp;</time><span>local time now</span></p><p class="addr">Emirates City Walk</p><a href="tel:+971588441968">+971 58 844 1968</a></div></div>
 </section>
-<p class="soon">Listing your property comes next.</p>
+<section class="sell" id="sell">
+  <div class="sl-head">
+    <h2><span class="ln"><span>Selling your home?</span></span><span class="ln"><span>We take it to market.</span></span></h2>
+    <p>Resale advisory for homes in Egypt: pricing guidance, professional presentation, targeted marketing and matching with the right buyer.</p>
+  </div>
+  <div class="sl-flow">
+    <div class="sl-stage" aria-hidden="true"><img class=on src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/Villa-A-B-2-scaled.jpg" alt="" loading="lazy"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/MARASSI-RED-SEA-INTERIORS-2-scaled.jpg" alt="" loading="lazy"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/SOMABAY-LUXURY-INTERIORS-1-1-scaled.png" alt="" loading="lazy"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/MARASSI-RED-SEA-SEA-VIEW-scaled.jpg" alt="" loading="lazy"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/11/RAS-EL-HEKMA-SEA-VIEWS-scaled.png" alt="" loading="lazy"><span>Developer’s visual</span></div>
+    <ol class="sl-steps"><li class=on><figure><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/Villa-A-B-2-scaled.jpg" alt="" loading="lazy"><figcaption>Developer’s visual</figcaption></figure><span class="sl-n">1</span><h3>Tell us about your home</h3><p>The project, unit type, size, delivery status and any remaining installments.</p></li><li><figure><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/MARASSI-RED-SEA-INTERIORS-2-scaled.jpg" alt="" loading="lazy"><figcaption>Developer’s visual</figcaption></figure><span class="sl-n">2</span><h3>Price it realistically</h3><p>We compare it with current asking prices for similar homes. The final decision on price is always yours.</p></li><li><figure><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/SOMABAY-LUXURY-INTERIORS-1-1-scaled.png" alt="" loading="lazy"><figcaption>Developer’s visual</figcaption></figure><span class="sl-n">3</span><h3>Present it properly</h3><p>Our in-house creative team prepares photography, property films and a dedicated listing page.</p></li><li><figure><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/MARASSI-RED-SEA-SEA-VIEW-scaled.jpg" alt="" loading="lazy"><figcaption>Developer’s visual</figcaption></figure><span class="sl-n">4</span><h3>Put it in front of buyers</h3><p>Targeted digital campaigns reach local and international buyers.</p></li><li><figure><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/11/RAS-EL-HEKMA-SEA-VIEWS-scaled.png" alt="" loading="lazy"><figcaption>Developer’s visual</figcaption></figure><span class="sl-n">5</span><h3>Viewings to handover</h3><p>We arrange private viewings, manage offers and stay with you until the final handover.</p></li></ol>
+  </div>
+  <form class="sl-ask">
+    <p class="sl-line">I want to sell my <select name="type" aria-label="Home type"><option>villa</option><option>twin house</option><option>townhouse</option><option>chalet</option><option>apartment</option></select> in <select name="area" aria-label="Area"><option>Uptown Cairo</option><option>New Cairo</option><option>Sheikh Zayed</option><option>the North Coast</option><option>the Red Sea</option></select>. It <select name="pay" aria-label="Payment status"><option>still has installments</option><option>is fully paid</option></select>.</p>
+    <a class="btn" target="_blank" rel="noopener" href="#" style="--fill:#f4f0e8;--fill-ink:#101918"><span>Request a valuation on WhatsApp</span></a>
+    <p class="sl-note">An advisor will be in touch within 24 hours. Homes with installments still due can be sold too.</p>
+  </form>
+</section>
+<p class="soon">The closing section comes next.</p>
 </main>
 
 <dialog id="dlg" aria-labelledby="dt">
@@ -793,6 +846,21 @@ void main(){
   cards.forEach(c=>['pointerenter','focusin','click'].forEach(ev=>c.addEventListener(ev,()=>cards.forEach(x=>x.classList.toggle('on',x===c)))));
   const h2=root.querySelector('h2');
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){h2.classList.add('in');o.disconnect()}},{rootMargin:'0px 0px -15% 0px'}).observe(h2);
+})();
+</script>
+<script>
+(()=>{
+  const root=document.getElementById('sell'), imgs=[...root.querySelectorAll('.sl-stage img')], steps=[...root.querySelectorAll('.sl-steps li')];
+  const set=i=>{imgs.forEach((m,j)=>m.classList.toggle('on',i===j));steps.forEach((l,j)=>l.classList.toggle('on',i===j))};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(steps.indexOf(e.target))}),{rootMargin:'-50% 0px -49% 0px'});
+  steps.forEach(l=>io.observe(l));
+  const f=root.querySelector('form'), a=f.querySelector('a');
+  const get=n=>f.querySelector(`[name=${n}]`).value;
+  const build=()=>{a.href='https://wa.me/201044098577?text='+encodeURIComponent(`Hello D5 Realty, I want to sell my ${get('type')} in ${get('area')}. It ${get('pay')}. Can you give me a valuation?`)};
+  const fit=()=>{if(CSS.supports('field-sizing','content'))return;f.querySelectorAll('select').forEach(el=>{const m=document.createElement('span');m.textContent=el.value;m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';el.parentNode.appendChild(m);el.style.width=`calc(${m.offsetWidth}px + 1.1em)`;m.remove()})};
+  f.addEventListener('change',()=>{build();fit()});document.fonts.ready.then(fit);addEventListener('resize',fit);f.addEventListener('submit',e=>e.preventDefault());build();
+  const h=root.querySelector('h2');
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){h.classList.add('in');o.disconnect()}},{rootMargin:'0px 0px -15% 0px'}).observe(h);
 })();
 </script>
 </body>
