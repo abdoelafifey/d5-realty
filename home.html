@@ -240,6 +240,47 @@ dialog .btn{width:100%;margin-top:24px}
   .unit b{font-size:14px}
   .send .btn{width:100%}
 }
+
+.dests{height:clamp(84px,13svh,128px)}
+.dests button,.dests button[aria-pressed=true]{flex:1 1 0;aspect-ratio:auto}
+.dests button::after{background:linear-gradient(rgba(9,20,20,.05),rgba(9,20,20,.85))}
+.dests button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--deep);outline:2px solid var(--deep);outline-offset:3px}
+.dests button[aria-pressed=false] img{filter:saturate(.6) brightness(.6)}
+.dests .t-n{bottom:28px;font-size:clamp(18px,1.6vw,26px)}
+.dests .t-c{bottom:10px;font-size:12px}
+.finder:not([data-all]){padding-top:calc(var(--head) + 8px);padding-bottom:56px}
+.finder:not([data-all]) .filters{display:none}
+.finder:not([data-all]) .fhead{display:block;margin-bottom:clamp(20px,3.4svh,34px)}
+.finder:not([data-all]) h2{font-size:clamp(34px,4.2vw,66px)}
+.finder:not([data-all]) h2 .ln{display:inline-block;vertical-align:top;margin-right:.22em}
+.finder:not([data-all]) .fhead p{display:none}
+.finder:not([data-all]) .srail{position:relative;margin-top:clamp(20px,3.4svh,34px)}
+.finder:not([data-all]) .arrows{position:absolute;right:0;top:0;margin:0;transform:translateY(calc(-100% - clamp(20px,3.4svh,34px) - clamp(84px,13svh,128px) - clamp(24px,4svh,42px)))}
+.finder:not([data-all]) .unit .ph{aspect-ratio:auto;height:clamp(200px,33svh,380px)}
+.finder:not([data-all]) .unit.endc{display:flex;flex-direction:column}
+.finder:not([data-all]) .endc .ph{flex:1;height:auto}
+.finder:not([data-all]) .unit h3{font-size:clamp(20px,1.7vw,28px);margin-top:12px}
+.finder:not([data-all]) .unit b{margin-top:8px;padding-top:8px}
+.finder:not([data-all]) .see{justify-content:flex-start;margin-top:clamp(20px,3.2svh,32px)}
+.finder:not([data-all]) .see .btn{min-height:52px}
+.finder:not([data-all]) .send{margin:-52px 0 0;padding:0;border:0;justify-content:flex-end}
+.finder:not([data-all]) .send .btn{min-height:52px}
+.finder:not([data-all]) .send small{text-align:right;margin-top:-4px}
+@media(max-width:860px){
+  .dests{height:auto;margin-bottom:0;padding-block:6px}
+  .dests button,.dests button[aria-pressed=true]{flex:0 0 132px;height:84px;aspect-ratio:auto}
+  .dests button[aria-pressed=true]{outline-offset:2px}
+  .dests .t-n{left:10px;font-size:18px}
+  .dests .t-c{left:10px}
+  .finder:not([data-all]){padding-top:calc(var(--head) + 4px);padding-bottom:40px}
+  .finder:not([data-all]) h2{font-size:clamp(34px,10vw,52px)}
+  .finder:not([data-all]) h2 .ln{display:block;margin:0 0 -.1em}
+  .finder:not([data-all]) .srail{margin-top:14px}
+  .finder:not([data-all]) .unit .ph{height:clamp(180px,30svh,300px)}
+  .finder:not([data-all]) .see{margin-top:20px}
+  .finder:not([data-all]) .send{margin:10px 0 0;justify-content:center}
+  .finder:not([data-all]) .send small{text-align:center;margin:0}
+}
 @media(prefers-reduced-motion:reduce){.unit.new{animation:none}.finder h2 .ln>span{transform:none;transition:none}}
 .advisor{position:relative;background:var(--deep);color:#f4f0e8;padding:clamp(90px,15vh,170px) var(--pad) clamp(80px,12vh,140px);--soft:rgba(244,240,232,.68);--rule:rgba(244,240,232,.2)}
 .who{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,7vw,130px);align-items:center}
@@ -411,7 +452,7 @@ dialog .btn{width:100%;margin-top:24px}
 .hcta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
 .hcta .btn{color:var(--ink)}
 .hcta .solidbtn{background:var(--deep);border-color:var(--deep);color:#fff}
-.hero{height:310vh;height:310svh}
+.hero{height:200vh;height:200svh}
 .static .hero{height:auto}
 .head-cta{display:flex;align-items:center;justify-content:flex-end;gap:6px}
 .head-cta em{font-style:normal}.head-cta .short{display:none}
@@ -663,12 +704,12 @@ select[data-dd]{position:absolute!important;width:1px!important;height:1px!impor
 <section class="finder" id="finder">
   <div class="fhead">
     <h2><span class="ln"><span>Where would you</span></span><span class="ln"><span>like to live?</span></span></h2>
-    <p>Choose a place, then narrow it down.</p>
+    <p>Choose a place.</p>
   </div>
   <div class="dests" role="group" aria-label="Place"><button type="button" data-p="0" aria-pressed="true"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/06/RFr66daEVDxh2BjDhCaQDo0PJ6LIr7.jpg" alt="" loading="lazy"><span class="t-n">All Egypt</span><span class="t-c">160 listings</span></button><button type="button" data-p="1" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/06/eMfVQEbF4yNdTupPKd59TgsSjetB7F-scaled.jpg" alt="" loading="lazy"><span class="t-n">North Coast</span><span class="t-c">55 listings</span></button><button type="button" data-p="2" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/08/500_a.png" alt="" loading="lazy"><span class="t-n">New Cairo</span><span class="t-c">27 listings</span></button><button type="button" data-p="3" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/spendia.jpeg" alt="" loading="lazy"><span class="t-n">Uptown Cairo</span><span class="t-c">27 listings</span></button><button type="button" data-p="4" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/07/r11.png" alt="" loading="lazy"><span class="t-n">West Cairo</span><span class="t-c">32 listings</span></button><button type="button" data-p="5" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/LUXURY-CABANAS-MARASSI-RED-SEA-scaled.png" alt="" loading="lazy"><span class="t-n">Red Sea</span><span class="t-c">19 listings</span></button></div>
   <form class="filters"><div class="ff"><span>Budget</span><select name="budget" data-dd aria-label="Budget"><option value="">Any budget</option><option value="1">Under EGP 20M</option><option value="2">EGP 20M to 40M</option><option value="3">EGP 40M to 100M</option><option value="4">Over EGP 100M</option></select></div><div class="ff"><span>Home</span><select name="type" data-dd aria-label="Home"><option value="">Any home</option><option value="0">Standalone villa</option><option value="1">Twin house</option><option value="2">Townhouse</option><option value="3">Apartment</option><option value="4">Chalet</option><option value="5">Duplex</option><option value="6">Loft</option><option value="7">Penthouse</option><option value="8">Mixed projects</option></select></div><div class="ff"><span>Bedrooms</span><select name="beds" data-dd aria-label="Bedrooms"><option value="">Any</option><option value="2">2 or more</option><option value="3">3 or more</option><option value="4">4 or more</option><option value="5">5 or more</option></select></div><div class="ff"><span>Sort by</span><select name="sort" data-dd aria-label="Sort by"><option value="hi">Highest price</option><option value="lo">Lowest price</option><option value="big">Largest first</option></select></div><p class="f-count" aria-live="polite"></p></form>
   <div class="srail">
-    <div class="arrows"><button type="button" class="prev" aria-label="Previous homes">←</button><button type="button" class="next" aria-label="Next homes">→</button></div>
+    <div class="arrows"><button type="button" class="a-prev" aria-label="Previous homes">←</button><button type="button" class="a-next" aria-label="Next homes">→</button></div>
     <div class="results"></div>
   </div>
   <div class="empty" hidden><p>Nothing listed matches that yet.</p><button type="button" class="btn reset"><span>Clear the filters</span></button></div>
@@ -1047,7 +1088,7 @@ void main(){
   const root=document.getElementById('finder'), tiles=[...root.querySelectorAll('[data-p]')], f=root.querySelector('.filters'), out=root.querySelector('.results');
   const sel=n=>f.querySelector(`[name=${n}]`);
   const moreBtn=root.querySelector('.more-btn'), bar=root.querySelector('.shown i'), empty=root.querySelector('.empty'), count=root.querySelector('.f-count'), wa=root.querySelector('.wa'), seeAll=root.querySelector('.see-all');
-  const ALL=root.hasAttribute('data-all'), RAIL=8, prev=root.querySelector('.prev'), next=root.querySelector('.next');
+  const ALL=root.hasAttribute('data-all'), RAIL=8, prev=root.querySelector('.a-prev'), next=root.querySelector('.a-next');
   let p=0, shown=0, list=[];
   const small=matchMedia('(max-width:860px)');
   const band=k=>k<20000?'1':k<40000?'2':k<100000?'3':'4';
