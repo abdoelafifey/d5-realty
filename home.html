@@ -163,6 +163,62 @@ dialog .btn{width:100%;margin-top:24px}
 }
 @media(min-width:861px) and (max-height:639px){.home{position:relative;min-height:640px}}
 @media(prefers-reduced-motion:reduce){.home{position:relative}.inner{transform:none}.inner::after{display:none}}
+.finder{position:relative;background:var(--ivory);padding:clamp(100px,16vh,180px) var(--pad) clamp(80px,12vh,140px)}
+.fhead{display:grid;grid-template-columns:1.6fr 1fr;align-items:end;gap:40px;margin-bottom:clamp(48px,8vh,96px)}
+.finder h2{font:400 clamp(44px,7vw,116px)/1.02 Caslon,serif;letter-spacing:-.012em}
+.finder h2 .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.finder h2 .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.finder h2 .ln:nth-child(2)>span{transition-delay:.09s}
+.finder h2.in .ln>span{transform:none}
+.fhead p{color:var(--muted);font-size:clamp(16px,1.35vw,20px);max-width:32ch;padding-bottom:.6em}
+.pick{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(28px,4vw,72px);align-items:stretch}
+.places{display:flex;flex-direction:column;justify-content:space-between}
+.places button{display:flex;align-items:flex-start;gap:10px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:clamp(10px,1.6vh,18px) 0;cursor:pointer;color:var(--ink);font:400 clamp(28px,3.2vw,52px)/1.1 Caslon,serif}
+.places button span{opacity:.36;transition:opacity .35s,transform .6s var(--ease)}
+.places button:hover span{opacity:.75}
+.places button[aria-pressed=true] span{opacity:1;transform:translateX(14px)}
+.places sup,.budget sup{font:500 12px Figtree,sans-serif;color:var(--muted)}
+.places sup{margin-left:auto;padding-top:8px}
+.view{position:relative;overflow:hidden;min-height:clamp(360px,52vh,560px);background:#d9d1c1}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0);transform:scale(1.12);transition:clip-path 0s .9s,transform 0s .9s}
+.view img.on{clip-path:inset(0);transform:none;z-index:1;transition:clip-path .9s var(--ease),transform 1.6s var(--ease)}
+.budget{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:clamp(28px,5vh,56px);padding-top:24px;border-top:1px solid var(--line)}
+.budget .lbl{font-size:13px;color:var(--muted);margin-right:14px}
+.budget button{min-height:48px;padding:0 22px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--ink);font:500 15px Figtree,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .3s,color .3s,border-color .3s,opacity .3s}
+.budget button:hover{border-color:var(--ink)}
+.budget button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--ivory)}
+.budget button[aria-pressed=true] sup{color:rgba(244,240,232,.7)}
+.budget button:disabled{opacity:.3;cursor:default;border-color:var(--line)}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,40px);margin-top:clamp(36px,6vh,64px);align-items:start}
+.unit{color:var(--ink);text-decoration:none;display:block;animation:unit .9s var(--ease) backwards}
+.unit:nth-child(2){animation-delay:.08s}.unit:nth-child(3){animation-delay:.16s}
+@keyframes unit{from{opacity:0;transform:translateY(34px)}}
+.unit .ph{display:block;aspect-ratio:4/5;overflow:hidden;background:#d9d1c1}
+.unit img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.unit:hover img{transform:scale(1.05)}
+.unit h3{font:400 clamp(24px,2.1vw,34px)/1.15 Caslon,serif;margin-top:18px}
+.unit p{font-size:14px;color:var(--muted);margin-top:6px}
+.unit b{display:flex;justify-content:space-between;gap:12px;font-weight:500;font-size:17px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.unit b i{font-style:normal;font-size:13px;color:var(--muted);align-self:center}
+.send{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 32px;margin-top:clamp(40px,6vh,72px)}
+.count{font:400 clamp(24px,2.4vw,38px)/1.2 Caslon,serif}
+.send .btn{min-height:56px;padding:0 32px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.send small{grid-column:1/-1;font-size:12px;color:var(--muted)}
+@media(max-width:860px){
+  .fhead,.pick,.send{grid-template-columns:1fr}
+  .fhead{gap:16px}
+  .view{min-height:0;aspect-ratio:4/3;order:-1}
+  .pick{gap:16px}
+  .places{flex-direction:row;overflow-x:auto;gap:26px;margin:0 calc(-1*var(--pad));padding:0 var(--pad);scrollbar-width:none;justify-content:flex-start;border-bottom:1px solid var(--line)}
+  .places button{flex:none;border-top:0;font-size:26px;padding:12px 0}
+  .places button[aria-pressed=true] span{transform:none}
+  .places sup{margin-left:0;padding-top:0}
+  .budget .lbl{width:100%}
+  .budget button{padding:0 16px;font-size:14px}
+  .results{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
+  .unit{flex:0 0 min(78%,340px);scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){.unit{animation:none}.view img{transition:none!important;transform:none}.finder h2 .ln>span{transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -201,10 +257,27 @@ dialog .btn{width:100%;margin-top:24px}
   </div>
 </section>
 
+<section class="finder" id="finder">
+  <div class="fhead">
+    <h2 class="rise"><span class="ln"><span>Where would you</span></span><span class="ln"><span>like to live?</span></span></h2>
+    <p>Choose a place and a budget, and see what is for sale today.</p>
+  </div>
+  <div class="pick">
+    <div class="places" role="group" aria-label="Place"><button type="button" data-p="0" aria-pressed="true"><span>All Egypt</span><sup></sup></button><button type="button" data-p="1" aria-pressed="false"><span>North Coast</span><sup></sup></button><button type="button" data-p="2" aria-pressed="false"><span>New Cairo</span><sup></sup></button><button type="button" data-p="3" aria-pressed="false"><span>Uptown Cairo</span><sup></sup></button><button type="button" data-p="4" aria-pressed="false"><span>West Cairo</span><sup></sup></button><button type="button" data-p="5" aria-pressed="false"><span>Red Sea</span><sup></sup></button></div>
+    <div class="view"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/06/RFr66daEVDxh2BjDhCaQDo0PJ6LIr7.jpg" alt="All Egypt" loading="lazy" class=on><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/06/eMfVQEbF4yNdTupPKd59TgsSjetB7F-scaled.jpg" alt="North Coast" loading="lazy"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-23-at-18.57.37.jpeg" alt="New Cairo" loading="lazy"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/spendia.jpeg" alt="Uptown Cairo" loading="lazy"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/07/r11.png" alt="West Cairo" loading="lazy"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/LUXURY-CABANAS-MARASSI-RED-SEA-scaled.png" alt="Red Sea" loading="lazy"></div>
+  </div>
+  <div class="budget" role="group" aria-label="Budget in Egyptian pounds"><span class="lbl">Budget, EGP</span><button type="button" data-b="0" aria-pressed="true">Any<sup></sup></button><button type="button" data-b="1" aria-pressed="false">Under 20M<sup></sup></button><button type="button" data-b="2" aria-pressed="false">20 – 40M<sup></sup></button><button type="button" data-b="3" aria-pressed="false">40 – 100M<sup></sup></button><button type="button" data-b="4" aria-pressed="false">100M+<sup></sup></button></div>
+  <div class="results" aria-live="polite"></div>
+  <div class="send">
+    <p class="count"></p>
+    <a class="btn wa" target="_blank" rel="noopener" style="--fill:var(--deep);--fill-ink:var(--ivory)"><span></span></a>
+    <small>Prices as listed on d5realty.com on 16 December 2026. Photos from each listing.</small>
+  </div>
+</section>
 <section class="collection" id="collection">
   <div class="opening">
-    <h2 class="rise"><span class="ln"><span>Three homes.</span></span><span class="ln"><span>Each above</span></span><span class="ln"><span>EGP 100 million.</span></span></h2>
-    <p>Chosen from our listings across Cairo, the North Coast and the Red Sea, and shown one buyer at a time.</p>
+    <h2 class="rise"><span class="ln"><span>Three homes</span></span><span class="ln"><span>we would show</span></span><span class="ln"><span>you first.</span></span></h2>
+    <p>From Uptown Cairo to the North Coast and the Red Sea.</p>
   </div>
   <div class="stack">
 <article class="home teal flip" id="red-sea">
@@ -251,7 +324,7 @@ dialog .btn{width:100%;margin-top:24px}
 </article>
   </div>
 </section>
-<p class="soon">Destinations comes next.</p>
+<p class="soon">The advisor section comes next.</p>
 </main>
 
 <dialog id="dlg" aria-labelledby="dt">
@@ -461,6 +534,35 @@ void main(){
   dlg.querySelector('[data-close]').addEventListener('click',()=>dlg.close());
   form.addEventListener('submit',e=>{e.preventDefault();form.reset();form.hidden=true;msg.textContent='This is a design preview, so nothing was sent.'});
   dlg.addEventListener('close',()=>{form.hidden=false;msg.textContent='Leave your name and number. An advisor will call you to arrange it.'});
+})();
+</script>
+<script>
+(()=>{
+  const N=[[137,59,33,31,14],[47,21,7,12,7],[26,18,6,2,0],[27,1,10,10,6],[31,15,9,6,1],[6,4,1,1,0]], M=[[[0,1,2],[3,4,5],[6,7,8],[9,10,11],[0,1,2]],[[0,2,11],[12,13,14],[15,16,17],[11,18,19],[0,2,20]],[[9,21,22],[4,23,24],[22,25,26],[9,21],[]],[[1,27,28],[29],[8,30,31],[10,27,28],[1,32,33]],[[34,35,36],[3,5,37],[6,7,38],[35,36,39],[34]],[[40,41,42],[42,43,44],[41],[40],[]]], R=[["standalone-sea-view-marassi-bay-emaar-2","Marassi","V",5,610,435000,"2025/08/Picture2.png"],["celesta-standalone-uptown-cairo","Celesta","V",6,720,169383,"2026/01/Screen-Shot-2026-01-26-at-6.26.32-PM.png"],["exclusive-villa-ministers-peninsula-marina","Marina","V",8,800,151387,"2026/09/WhatsApp-Image-2026-10-16-at-3.02.50-PM-1.jpeg"],["townhouse-x-valley-belle-vie-zayed","Belle Vie","T",3,202,19654,"2026/03/Emaar-Misr-Belle-Vie-Beach-View-Residences-1-2.jpg"],["w-signature-apartment-waterway","W Signature","A",2,171,18900,"2025/09/WhatsApp-Image-2025-09-23-at-15.23.30-5.jpeg"],["atrio-el-sheikh-zayed-townhouse","Atrio","T",4,248,18500,"2026/06/WhatsApp-Image-2026-06-15-at-15.19.14-6.jpeg"],["prime-location-townhouse-belle-vie-by-emaar","Belle Vie","T",3,219,39520,"2026/03/Screenshot-2026-03-30-at-7.48.19-PM-scaled.png"],["eden-cairo-gate-unit","Eden","V",3,350,39219,"2025/06/6.jpg"],["uptown-emaar-3","Celesta","W",3,310,39000,"2025/07/WhatsApp-Image-2025-07-20-at-2.26.45-PM-12.jpeg"],["standalone-villa-mivida-new-cairo","Mivida","V",4,355,98800,"2026/06/WhatsApp-Image-2026-06-23-at-18.57.37.jpeg"],["levana-standalone","Levana","V",5,460,95000,"2026/01/WhatsApp-Image-2026-01-29-at-9.36.18-PM.jpeg"],["joy-villa-223","Soul","V",5,421,81719,"2025/06/15.jpg"],["twin-house-mountain-view-ras-el-hekma","Mountain View","W",4,160,18500,"2026/07/WhatsApp-Image-2026-07-15-at-12.58.39-2.jpeg"],["exclusive-chalet-fouka-bay-tatweer-misr","Fouka Bay","C",2,282,18200,"2025/08/WhatsApp-Image-2025-08-03-at-5.29.39-PM-2.jpeg"],["bianchi-full-sea-view-chalet-north-coast","Bianchi","C",3,150,16500,"2025/11/WhatsApp-Image-2025-11-23-at-16.39.01.jpeg"],["prime-villa-marina-8","Marina 8","V",4,345,35700,"2025/06/VS-stand-alone-02-Shot-02-min-scaled-1.jpg"],["chalet-scenic-view-silver-sands","Silver Sands","C",4,175,26650,"2025/08/f64afb0e-d08c-4ecc-8f9f-1f23a68a025b.png"],["marassi-blanca-chalet","Marassi","C",3,146,26650,"2025/07/Picture1.jpg5_.jpg"],["standalone-seashell-north-coast","Seashell","V",6,452,67600,"2026/06/WhatsApp-Image-2026-06-17-at-13.10.00.jpeg"],["exclusive-marina-marassi-apartment","Marina West","A",3,186,63000,"2025/06/p4-1.png"],["exclusive-villa-full-sea-view-marassi","Marassi","V",6,525,275810,"2025/11/WhatsApp-Image-2025-11-05-at-17.37.29.jpeg"],["luxury-standalone-villa-saada-new-cairo-fifth-settlement","Saada","V",5,575,69568,"2025/08/500_a.png"],["stone-park-5th-settlement-unit","Stone Park","V",5,240,36000,"2025/06/s2.png"],["7323","The View","A",3,188,18418,"2025/09/high-7.jpeg"],["district-5-by-marakez","District 5","A",3,161,17000,"2025/07/dis-5.jpg"],["exclusive-duplex-zed-east-ora","ZED East","D",3,234,31399,"2026/10/zzz.jpeg"],["prime-townhouse","Eastshire","T",4,261,29081,"2025/06/P1-1-scaled.jpg"],["uptown-emaar-2","Terencia","V",8,667,69000,"2025/07/PHOTO-2025-07-20-12-05-53-2.jpg"],["exclusive-standalone-street-of-dreams","Street of Dreams","V",3,305,47000,"2025/06/7339586-c81dbo-scaled.jpg"],["extraordinary-apartment-sierras-uptown-cairo","Sierras","A",3,190,17000,"2025/09/WhatsApp-Image-2025-09-21-at-16.48.22-7.jpeg"],["celesta-prime-twin-house","Celesta","W",3,310,37000,"2025/06/image-3-1.jpg"],["uptown-cairo-celesta-townhouse","Celesta","T",3,287,36000,"2025/07/Screen-Shot-2025-07-10-at-5.47.36-PM.png"],["standalone-1st-row-golf-terencia-uptown-2","Terencia","V",5,460,165000,"2026/01/WhatsApp-Image-2026-01-29-at-18.56.57-3.jpeg"],["uptown-emaar","Uptown Cairo","V",5,667,148262,"2025/07/Screen-Shot-2025-07-20-at-6.15.27-PM.png"],["the-ultimate-luxury-estate-in-rabwa-sheikh-zayed","El Rabwa","V",5,560,100000,"2025/07/r11.png"],["standalone-x-evergreen-belle-vie-zayed","Belle Vie","V",4,313,55000,"2026/03/Emaar-Misr-Belle-Vie-Beach-View-Residences-1-2.jpg"],["palm-hills-golf-extension-twin-house","Palm Hills Golf Extension","W",4,382,52000,"2025/09/Screenshot-2025-09-02-at-2.56.06-pm.png"],["exclusive-twin-villa-ivy-new-giza","IVY New Giza","W",4,234,18400,"2025/08/Screen-Shot-2025-08-19-at-3.20.07-PM.png"],["new-giza-westridge-penthouse","Westridge","P",4,326,27500,"2025/09/WhatsApp-Image-2025-09-02-at-6.52.28-pm-1.jpeg"],["prestige-standalone-eden-cairo-gate-new-zayed","Eden","V",3,288,46800,"2025/06/6.jpg"],["standalone-lagoon-view-tawila","Tawila","V",4,155,50000,"2025/08/WhatsApp-Image-2025-06-17-at-11.46.23-4.jpeg"],["chalet-reef-town-somabay","Soma Bay","C",2,105,28800,"2025/10/2jlgIgCIoCImEIJe65XFtvVgBj0OZl2-scaled.jpg"],["chalet-almaza-ras-soma-travco","Almaza Ras Soma","C",2,118,16500,"2026/09/Screenshot_2025-07-20_163500.png-1.png"],["prime-apartment-sholan","Soma Bay","A",3,0,16400,"2025/06/s2.jpg"],["makadi-heights","Makadi Heights","C",2,102,12000,"2025/06/1-1.jpg"]], U='https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/';
+  const where=["all","in the North Coast","in New Cairo","in Uptown Cairo","in West Cairo","on the Red Sea"], band=['','under EGP 20M','between EGP 20M and 40M','between EGP 40M and 100M','over EGP 100M'];
+  const types={V:'Standalone villa',W:'Twin house',T:'Townhouse',A:'Apartment',C:'Chalet',D:'Duplex',P:'Penthouse',L:'Loft'};
+  const root=document.getElementById('finder'), pb=[...root.querySelectorAll('[data-p]')], bb=[...root.querySelectorAll('[data-b]')];
+  const views=[...root.querySelectorAll('.view img')], out=root.querySelector('.results'), count=root.querySelector('.count'), wa=root.querySelector('.wa');
+  let p=0,b=0;
+  const money=k=>'EGP '+(Math.floor(k/100)/10)+'M';
+  function draw(){
+    pb.forEach((el,i)=>{el.setAttribute('aria-pressed',i===p);el.querySelector('sup').textContent=N[i][b]});
+    bb.forEach((el,i)=>{el.setAttribute('aria-pressed',i===b);el.querySelector('sup').textContent=N[p][i];el.disabled=!N[p][i]});
+    views.forEach((el,i)=>el.classList.toggle('on',i===p));
+    const n=N[p][b];
+    out.innerHTML=M[p][b].map(i=>{const [slug,name,t,beds,bua,k,img]=R[i];
+      return `<a class="unit" href="https://d5realty.com/properties/${slug}/" target="_blank" rel="noopener"><span class="ph"><img src="${U}${encodeURI(img)}" alt="${types[t]} in ${name}" loading="lazy"></span><h3>${name}</h3><p>${[types[t],beds+' bedrooms',bua?bua+' m²':''].filter(Boolean).join(' · ')}</p><b>From ${money(k)}<i>View home</i></b></a>`}).join('');
+    const place=p?' '+where[p]:' across Egypt';
+    count.textContent=n+(n===1?' home':' homes')+place+(b?', '+band[b]:'')+'.';
+    wa.firstElementChild.textContent=n===1?'Ask about it on WhatsApp':'Get all '+n+' on WhatsApp';
+    wa.href='https://wa.me/201044098577?text='+encodeURIComponent('Hello D5 Realty, I am looking for a home'+(p?' '+where[p]:'')+(b?' '+band[b]:'')+'. Please send me the options.');
+  }
+  /* a place with nothing in the chosen budget resets the budget instead of showing an empty list */
+  pb.forEach((el,i)=>el.addEventListener('click',()=>{p=i;if(!N[p][b])b=0;draw()}));
+  bb.forEach((el,i)=>el.addEventListener('click',()=>{b=i;draw()}));
+  const h2=root.querySelector('h2');
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){h2.classList.add('in');o.disconnect()}},{rootMargin:'0px 0px -12% 0px'}).observe(h2);
+  draw();
 })();
 </script>
 </body>
