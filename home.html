@@ -1319,7 +1319,7 @@ void main(){
     const jb=document.createElement('div');jb.className='jbar';jb.innerHTML='<i></i>';wrap.appendChild(jb);
     j.querySelectorAll('li').forEach(li=>li.classList.add('in'));
     const dist=()=>Math.max(0,j.scrollWidth-wrap.clientWidth+2*parseFloat(getComputedStyle(wrap).paddingLeft));
-    const tl=gsap.timeline({scrollTrigger:{trigger:wrap,start:'top top',end:()=>'+='+dist()*1.3,pin:true,scrub:.6,invalidateOnRefresh:true,anticipatePin:1}});
+    const tl=gsap.timeline({scrollTrigger:{trigger:wrap,start:'top top',end:()=>'+='+dist()*1.3,pin:true,scrub:.6,snap:{snapTo:.5,duration:{min:.2,max:.5},delay:.05,ease:'power2.inOut'},invalidateOnRefresh:true,anticipatePin:1}});
     tl.to(j,{x:()=>-dist(),ease:'none'},0).to(jb.firstChild,{scaleX:1,ease:'none'},0);
     clean.push(()=>{wrap.before(j);wrap.remove()});
     // selling: each step stacks on the one before
