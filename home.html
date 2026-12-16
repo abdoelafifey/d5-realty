@@ -261,6 +261,45 @@ dialog .btn{width:100%;margin-top:24px}
   .services{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.portrait{clip-path:none;transition:none}.portrait img,.advisor h2 .ln>span{transform:none;transition:none}.quotes blockquote{transition:none}}
+.abroad{background:var(--ivory);color:var(--ink);padding:clamp(90px,15vh,170px) var(--pad) clamp(80px,12vh,140px)}
+.abroad .ahead{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(24px,5vw,90px);align-items:end}
+.abroad h2{font:400 clamp(38px,5.6vw,96px)/1.04 Caslon,serif;letter-spacing:-.012em}
+.abroad h2 .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.abroad h2 .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.abroad h2 .ln:nth-child(2)>span{transition-delay:.09s}
+.abroad h2.in .ln>span{transform:none}
+.abroad .ahead p{color:var(--muted);font-size:clamp(16px,1.4vw,20px);max-width:40ch}
+.journey{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(56px,10vh,120px) 0 clamp(40px,6vh,70px);padding:0}
+.journey li{position:relative;padding:44px clamp(20px,3vw,56px) 0 0}
+.journey li::before,.journey li::after{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:var(--line)}
+.journey li::after{background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .7s linear;transition-delay:calc(var(--i)*.7s)}
+.journey.in li::after{transform:none}
+.journey .n{position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:var(--ink);font-size:0;z-index:1}
+.journey h3{font:400 clamp(24px,2.3vw,38px)/1.2 Caslon,serif;margin-bottom:14px}
+.journey p{color:var(--muted);max-width:36ch}
+.abroad>.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;text-decoration:none}
+.offices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);margin-top:clamp(80px,13vh,150px)}
+.office{border-top:1px solid var(--line);padding-top:24px}
+.office h3{font:500 14px Figtree,sans-serif;color:var(--muted)}
+.office .time{margin:10px 0 18px}
+.office time{display:block;font:400 clamp(48px,8vw,128px)/1 Caslon,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.office .time span{font-size:12px;color:var(--muted)}
+.office a{display:inline-block;color:inherit;padding:10px 0;white-space:nowrap}
+@media(max-width:860px){
+  .abroad .ahead{grid-template-columns:minmax(0,1fr)}
+  .journey{grid-template-columns:minmax(0,1fr)}
+  .journey li{padding:0 0 38px 36px}
+  .journey li:last-child{padding-bottom:0}
+  .journey li::before,.journey li::after{left:6px;right:auto;top:6px;bottom:-6px;width:1px;height:auto}
+  .journey li::after{transform:scaleY(0);transform-origin:top}
+  .journey.in li::after{transform:none}
+  .journey li:last-child::before,.journey li:last-child::after{display:none}
+  .journey .n{top:6px}
+  .journey h3{line-height:1.1;padding-top:0}
+  .abroad>.btn{width:100%}
+}
+@media(max-width:480px){.offices{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.abroad h2 .ln>span,.journey li::after{transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -384,7 +423,16 @@ dialog .btn{width:100%;margin-top:24px}
   </div>
   <div class="services"><h3>What we do for you</h3><div><details name="svc" open><summary>Acquisitions</summary><p>Homes, second homes and investments chosen around how you live and what you want to achieve.</p></details><details name="svc"><summary>Consultation and valuation</summary><p>Market analysis and a property valuation before you decide.</p></details><details name="svc"><summary>Wealth strategy</summary><p>Building a property portfolio for capital growth and diversification.</p></details><details name="svc"><summary>Resale and rental</summary><p>Pricing, exposure and finding the right buyer or tenant in Egypt.</p></details><details name="svc"><summary>Property management</summary><p>Tenants, maintenance and day-to-day running, handled for you.</p></details></div></div>
 </section>
-<p class="soon">Buying from abroad comes next.</p>
+<section class="abroad" id="abroad">
+  <div class="ahead">
+    <h2><span class="ln"><span>Buying from abroad?</span></span><span class="ln"><span>Start where you are.</span></span></h2>
+    <p>We work with local and international buyers. You can get to know a property in detail before you book a flight.</p>
+  </div>
+  <ol class="journey"><li style="--i:0"><span class="n">1</span><h3>Tell us what you have in mind</h3><p>Your goals, your budget and your timeline. A WhatsApp message is enough to start.</p></li><li style="--i:1"><span class="n">2</span><h3>See it before you travel</h3><p>We shortlist homes for you. You explore them through remote viewings, property films and digital presentations.</p></li><li style="--i:2"><span class="n">3</span><h3>From shortlist to purchase</h3><p>Our team guides you through each step. If you stay abroad, our property management can look after tenants, maintenance and daily running.</p></li></ol>
+  <a class="btn" href="https://wa.me/201044098577?text=Hello%20D5%20Realty%2C%20I%20live%20outside%20Egypt%20and%20I%20am%20looking%20for%20a%20home.%20Can%20we%20talk%3F" target="_blank" rel="noopener"><span>Start on WhatsApp</span></a>
+  <div class="offices"><div class="office"><h3>Cairo</h3><p class="time"><time data-tz="Africa/Cairo">&nbsp;</time><span>local time now</span></p><p class="addr">The Sierras, Uptown Cairo</p><a href="tel:+201044098577">+20 104 409 8577</a></div><div class="office"><h3>Dubai</h3><p class="time"><time data-tz="Asia/Dubai">&nbsp;</time><span>local time now</span></p><p class="addr">Emirates City Walk</p><a href="tel:+971588441968">+971 58 844 1968</a></div></div>
+</section>
+<p class="soon">Listing your property comes next.</p>
 </main>
 
 <dialog id="dlg" aria-labelledby="dt">
@@ -634,6 +682,16 @@ void main(){
   }));
   const see=(el,fn)=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){fn();o.disconnect()}},{rootMargin:'0px 0px -15% 0px'}).observe(el);
   see(root.querySelector('.who'),()=>{root.classList.add('in');root.querySelector('h2').classList.add('in')});
+})();
+</script>
+<script>
+(()=>{
+  const root=document.getElementById('abroad');
+  const see=(el,fn)=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){fn();o.disconnect()}},{rootMargin:'0px 0px -15% 0px'}).observe(el);
+  for(const el of [root.querySelector('h2'),root.querySelector('.journey')]) see(el,()=>el.classList.add('in'));
+  const times=[...root.querySelectorAll('time')];
+  const tick=()=>times.forEach(t=>t.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:t.dataset.tz}).format(new Date()));
+  tick();setInterval(tick,15000);
 })();
 </script>
 </body>
