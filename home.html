@@ -699,6 +699,60 @@ main .services summary{font-size:clamp(21px,2vw,30px)!important}
 main .proof dd{font-size:clamp(28px,2.6vw,40px)!important}
 main .endc .ph b{font-size:clamp(38px,4vw,56px)!important}
 .line{font-size:clamp(36px,5vw,76px)!important}
+/* trio */
+.trio{padding-bottom:clamp(40px,7vh,88px)}
+.collection.trio .opening{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 40px;flex-wrap:wrap;min-height:0;padding:calc(var(--head) + 20px) var(--pad) 28px}
+.trio .opening p{padding:0 0 6px;max-width:44ch}
+.tris{display:flex;gap:12px;padding:0 var(--pad);height:clamp(460px,calc(100vh - var(--head) - 170px),780px);height:clamp(460px,calc(100svh - var(--head) - 170px),780px)}
+.tri{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:#20302f;color:#fff;transition:flex-grow .9s var(--ease),opacity .9s,transform 1.1s var(--ease)}
+.tri.on{flex-grow:2.7}
+.tris:not(.seen) .tri{opacity:0;transform:translateY(40px)}
+.tri:nth-child(2){transition-delay:0s,.1s,.1s}.tri:nth-child(3){transition-delay:0s,.2s,.2s}
+.tri .tshots{position:absolute;inset:0;touch-action:pan-y}
+.tri .tshots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s,transform 1.6s var(--ease),filter .7s;filter:brightness(.82)}
+.tri .tshots img.on{opacity:1}
+.tri.on .tshots img{transform:scale(1.09);filter:none}
+.tri::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,18,18,.88),rgba(6,18,18,.5) 30%,rgba(6,18,18,0) 58%);pointer-events:none}
+.tri .tcap{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(18px,2.2vw,34px);pointer-events:none}
+.tri .twhere{font-size:13px;opacity:.82;margin-bottom:6px}
+.tri h3{font:400 clamp(24px,2.2vw,34px)/1.08 Caslon,serif}
+.tri.on h3{font-size:clamp(32px,3.4vw,52px)}
+.tri .tname{pointer-events:auto;font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.tri:not(.on) .tname::after{content:"";position:fixed;inset:0}
+.tri:not(.on) .tcap{position:absolute;top:0;display:flex;flex-direction:column;justify-content:flex-end}
+.tri:not(.on){transform:translateZ(0)}
+.tris:not(.seen) .tri:not(.on){transform:translateY(40px)}
+.tri .tprice{margin-top:8px;font-size:clamp(15px,1.2vw,18px);font-weight:500}
+.tri .tmore{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .8s var(--ease),opacity .4s,visibility 0s .4s}
+.tri .tmore>div{overflow:hidden}
+.tri.on .tmore{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .8s var(--ease),opacity .7s .25s}
+.tri .tin{width:clamp(290px,34vw,520px);pointer-events:auto;padding:14px 3px 3px 0}
+.tri .tdesc{font-size:15px;line-height:1.55;opacity:.86;max-width:44ch;margin:0;color:inherit}
+.tri .tfacts{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28);font-size:14px}
+.tri .tacts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:20px}
+.tri .tview{min-height:50px;padding:0 26px;background:#f4f0e8;color:#17201f;border:0}
+.tri .tmin{display:flex;gap:8px}
+.tri .tmin button{width:58px;height:44px;padding:0;border:1px solid transparent;background:none;opacity:.6;cursor:pointer;transition:opacity .3s,border-color .3s}
+.tri .tmin button[aria-pressed=true]{opacity:1;border-color:#fff}
+.tri .tmin button:hover{opacity:1}
+.tri .tmin img{width:100%;height:100%;object-fit:cover;display:block}
+.tri button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(min-width:861px){.trio .opening h2 .ln{display:inline-block;vertical-align:top;margin-right:.24em}}
+@media(max-width:860px){
+  .collection.trio .opening{flex-direction:column;align-items:flex-start;padding-top:64px}
+  .tris{flex-direction:column;height:auto;gap:12px;padding:0 var(--pad)}
+  .tri,.tri.on{flex:none;height:min(78svh,560px);min-height:440px}
+  .tri:not(.on) .tcap{top:auto}
+  .tri .tname::after{display:none}
+  .tri h3,.tri.on h3{font-size:34px}
+  .tri .tmore{grid-template-rows:1fr;opacity:1;visibility:visible}
+  .tri .tin{width:auto;padding-top:10px}
+  .tri .tshots{z-index:0}
+  .tri::after{background:linear-gradient(to top,rgba(6,18,18,.92),rgba(6,18,18,.6) 46%,rgba(6,18,18,0) 70%)}
+  .tri .tshots img{filter:none}
+  .tri .tview{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){.tri,.tri .tshots img,.tri .tmore{transition:none!important}.tris:not(.seen) .tri{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -740,56 +794,75 @@ main .endc .ph b{font-size:clamp(38px,4vw,56px)!important}
   </div>
 </section>
 
-<section class="collection" id="collection">
+<section class="collection trio" id="collection">
   <div class="opening">
     <h2 class="rise"><span class="ln"><span>Three homes</span></span><span class="ln"><span>we would show</span></span><span class="ln"><span>you first.</span></span></h2>
     <p>From Uptown Cairo to the North Coast and the Red Sea.</p>
   </div>
-  <div class="stack">
-<article class="home teal flip" id="red-sea">
-  <div class="inner">
-    <figure class="media"><div class="frame"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/LUXURY-INTERIORS-MARASSI-RED-SEA-scaled.jpg" alt="Living room opening onto a lagoon terrace" data-credit="" loading="lazy" class=on><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/LUXURY-CABANAS-MARASSI-RED-SEA-scaled.png" alt="Cabana on the water at night" data-credit="" loading="lazy"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/MARASSI-RED-SEA-INTERIORS-2-scaled.jpg" alt="Dining room looking over the lagoon" data-credit="" loading="lazy"></div></figure>
-    <div class="info">
-      <span class="num">01 — 03</span>
-      <p class="loc">Red Sea</p>
-      <h3>Marassi Red Sea</h3>
-      <p class="desc">Villas by Emaar Misr, on the water.</p>
-      <dl><div><dt>Home</dt><dd>Villa</dd></div><div><dt>Bedrooms</dt><dd>6</dd></div><div><dt>Built area</dt><dd>539 m²</dd></div><div><dt>Price</dt><dd>EGP 126M</dd></div></dl>
-      <div class="thumbs"><button type="button" aria-label="Show: Living room opening onto a lagoon terrace" aria-pressed="true"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/LUXURY-INTERIORS-MARASSI-RED-SEA-scaled.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Show: Cabana on the water at night" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/LUXURY-CABANAS-MARASSI-RED-SEA-scaled.png" alt="" loading="lazy"></button><button type="button" aria-label="Show: Dining room looking over the lagoon" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/MARASSI-RED-SEA-INTERIORS-2-scaled.jpg" alt="" loading="lazy"></button></div>
-      <button class="btn" data-open="Marassi Red Sea" style="--fill:var(--fillc);--fill-ink:var(--filli)"><span>Request a viewing</span></button>
-    </div>
-  </div>
-</article>
-<article class="home sand" id="alba">
-  <div class="inner">
-    <figure class="media"><div class="frame"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-29-at-8.59.02-PM-2.jpeg" alt="Double-height living hall with a fireplace" data-credit="" loading="lazy" class=on><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-29-at-8.59.01-PM-1.jpeg" alt="View over Cairo from the balcony doors" data-credit="" loading="lazy"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/spendia.jpeg" alt="Aerial view of Alba Spendia" data-credit="" loading="lazy"></div><figcaption></figcaption></figure>
-    <div class="info">
-      <span class="num">02 — 03</span>
-      <p class="loc">Uptown Cairo, Mokattam</p>
-      <h3>Alba Spendia</h3>
-      <p class="desc">A standalone villa above the city, with a double-height living hall.</p>
-      <dl><div><dt>Bedrooms</dt><dd>5</dd></div><div><dt>Built area</dt><dd>445 m²</dd></div><div><dt>Land</dt><dd>1,166 m²</dd></div><div><dt>Price</dt><dd>From EGP 136.5M</dd></div></dl>
-      <div class="thumbs"><button type="button" aria-label="Show: Double-height living hall with a fireplace" aria-pressed="true"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-29-at-8.59.02-PM-2.jpeg" alt="" loading="lazy"></button><button type="button" aria-label="Show: View over Cairo from the balcony doors" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-29-at-8.59.01-PM-1.jpeg" alt="" loading="lazy"></button><button type="button" aria-label="Show: Aerial view of Alba Spendia" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/spendia.jpeg" alt="" loading="lazy"></button></div>
-      <button class="btn" data-open="Alba Spendia" style="--fill:var(--fillc);--fill-ink:var(--filli)"><span>Request a viewing</span></button>
-    </div>
-  </div>
-</article>
-<article class="home flip" id="marina">
-  <div class="inner">
-    <figure class="media"><div class="frame"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/09/WhatsApp-Image-2026-10-16-at-3.02.48-PM.jpeg" alt="Sea-facing terrace above the beach" data-credit="" loading="lazy" class=on><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/09/WhatsApp-Image-2026-10-16-at-3.02.49-PM-3.jpeg" alt="Pool and white beach seen from the roof" data-credit="" loading="lazy"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/09/WhatsApp-Image-2026-10-16-at-3.02.47-PM.jpeg" alt="Shaded garden room opening to the sea" data-credit="" loading="lazy"></div><figcaption></figcaption></figure>
-    <div class="info">
-      <span class="num">03 — 03</span>
-      <p class="loc">Marina El Alamein, North Coast</p>
-      <h3>Ministers’ Peninsula</h3>
-      <p class="desc">A standalone villa on the beach, with sea and lagoon views.</p>
-      <dl><div><dt>Bedrooms</dt><dd>8</dd></div><div><dt>Built area</dt><dd>800 m²</dd></div><div><dt>Land</dt><dd>1,400 m²</dd></div><div><dt>Price</dt><dd>From EGP 151.3M</dd></div></dl>
-      <div class="thumbs"><button type="button" aria-label="Show: Sea-facing terrace above the beach" aria-pressed="true"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/09/WhatsApp-Image-2026-10-16-at-3.02.48-PM.jpeg" alt="" loading="lazy"></button><button type="button" aria-label="Show: Pool and white beach seen from the roof" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/09/WhatsApp-Image-2026-10-16-at-3.02.49-PM-3.jpeg" alt="" loading="lazy"></button><button type="button" aria-label="Show: Shaded garden room opening to the sea" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/09/WhatsApp-Image-2026-10-16-at-3.02.47-PM.jpeg" alt="" loading="lazy"></button></div>
-      <button class="btn" data-open="Ministers’ Peninsula" style="--fill:var(--fillc);--fill-ink:var(--filli)"><span>Request a viewing</span></button>
-    </div>
-  </div>
-</article>
+  <div class="tris">
+    <article class="tri on" id="red-sea">
+      <div class="tshots"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/LUXURY-INTERIORS-MARASSI-RED-SEA-scaled.jpg" alt="Living room opening onto a lagoon terrace" loading="lazy" class=on><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/LUXURY-CABANAS-MARASSI-RED-SEA-scaled.png" alt="Cabana on the water at night" loading="lazy"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/MARASSI-RED-SEA-INTERIORS-2-scaled.jpg" alt="Dining room looking over the lagoon" loading="lazy"></div>
+      <div class="tcap">
+        <p class="twhere">Red Sea</p>
+        <h3><button type="button" class="tname">Marassi Red Sea</button></h3>
+        <p class="tprice">EGP 126M</p>
+        <div class="tmore"><div><div class="tin">
+          <p class="tdesc">Villas by Emaar Misr, on the water.</p>
+          <p class="tfacts"><span>6 bedrooms</span><span>539 m² built</span></p>
+          <div class="tacts"><button class="btn tview" data-open="Marassi Red Sea" style="--fill:#f4f0e8;--fill-ink:#17201f"><span>Request a viewing</span></button><div class="tmin"><button type="button" aria-label="Show: Living room opening onto a lagoon terrace" aria-pressed="true"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/LUXURY-INTERIORS-MARASSI-RED-SEA-scaled.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Show: Cabana on the water at night" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/LUXURY-CABANAS-MARASSI-RED-SEA-scaled.png" alt="" loading="lazy"></button><button type="button" aria-label="Show: Dining room looking over the lagoon" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/10/MARASSI-RED-SEA-INTERIORS-2-scaled.jpg" alt="" loading="lazy"></button></div></div>
+        </div></div></div>
+      </div>
+    </article>
+<article class="tri" id="alba">
+      <div class="tshots"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/spendia.jpeg" alt="Aerial view of Alba Spendia" loading="lazy" class=on><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-29-at-8.59.02-PM-2.jpeg" alt="Double-height living hall with a fireplace" loading="lazy"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-29-at-8.59.01-PM-1.jpeg" alt="View over Cairo from the balcony doors" loading="lazy"></div>
+      <div class="tcap">
+        <p class="twhere">Uptown Cairo, Mokattam</p>
+        <h3><button type="button" class="tname">Alba Spendia</button></h3>
+        <p class="tprice">From EGP 136.5M</p>
+        <div class="tmore"><div><div class="tin">
+          <p class="tdesc">A standalone villa above the city, with a double-height living hall.</p>
+          <p class="tfacts"><span>5 bedrooms</span><span>445 m² built</span><span>1,166 m² land</span></p>
+          <div class="tacts"><button class="btn tview" data-open="Alba Spendia" style="--fill:#f4f0e8;--fill-ink:#17201f"><span>Request a viewing</span></button><div class="tmin"><button type="button" aria-label="Show: Aerial view of Alba Spendia" aria-pressed="true"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/spendia.jpeg" alt="" loading="lazy"></button><button type="button" aria-label="Show: Double-height living hall with a fireplace" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-29-at-8.59.02-PM-2.jpeg" alt="" loading="lazy"></button><button type="button" aria-label="Show: View over Cairo from the balcony doors" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-29-at-8.59.01-PM-1.jpeg" alt="" loading="lazy"></button></div></div>
+        </div></div></div>
+      </div>
+    </article>
+<article class="tri" id="marina">
+      <div class="tshots"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/09/WhatsApp-Image-2026-10-16-at-3.02.48-PM.jpeg" alt="Sea-facing terrace above the beach" loading="lazy" class=on><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/09/WhatsApp-Image-2026-10-16-at-3.02.49-PM-3.jpeg" alt="Pool and white beach seen from the roof" loading="lazy"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/09/WhatsApp-Image-2026-10-16-at-3.02.47-PM.jpeg" alt="Shaded garden room opening to the sea" loading="lazy"></div>
+      <div class="tcap">
+        <p class="twhere">Marina El Alamein, North Coast</p>
+        <h3><button type="button" class="tname">Ministers’ Peninsula</button></h3>
+        <p class="tprice">From EGP 151.3M</p>
+        <div class="tmore"><div><div class="tin">
+          <p class="tdesc">A standalone villa on the beach, with sea and lagoon views.</p>
+          <p class="tfacts"><span>8 bedrooms</span><span>800 m² built</span><span>1,400 m² land</span></p>
+          <div class="tacts"><button class="btn tview" data-open="Ministers’ Peninsula" style="--fill:#f4f0e8;--fill-ink:#17201f"><span>Request a viewing</span></button><div class="tmin"><button type="button" aria-label="Show: Sea-facing terrace above the beach" aria-pressed="true"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/09/WhatsApp-Image-2026-10-16-at-3.02.48-PM.jpeg" alt="" loading="lazy"></button><button type="button" aria-label="Show: Pool and white beach seen from the roof" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/09/WhatsApp-Image-2026-10-16-at-3.02.49-PM-3.jpeg" alt="" loading="lazy"></button><button type="button" aria-label="Show: Shaded garden room opening to the sea" aria-pressed="false"><img src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2026/09/WhatsApp-Image-2026-10-16-at-3.02.47-PM.jpeg" alt="" loading="lazy"></button></div></div>
+        </div></div></div>
+      </div>
+    </article>
   </div>
 </section>
+<script>
+(()=>{
+  const sec=document.getElementById('collection'), panes=[...sec.querySelectorAll('.tri')];
+  const choose=p=>panes.forEach(q=>q.classList.toggle('on',q===p));
+  panes.forEach(p=>{
+    let wait=0;
+    p.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')wait=setTimeout(()=>choose(p),90)});
+    p.addEventListener('pointerleave',()=>clearTimeout(wait));
+    p.addEventListener('focusin',()=>choose(p));
+    p.addEventListener('click',()=>choose(p));
+    const shots=[...p.querySelectorAll('.tshots img')], tabs=[...p.querySelectorAll('.tmin button')];
+    const show=i=>{shots.forEach((m,j)=>m.classList.toggle('on',i===j));tabs.forEach((t,j)=>t.setAttribute('aria-pressed',i===j))};
+    tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
+    /* phones: swipe the photograph to change the shot */
+    const box=p.querySelector('.tshots'); let x=null,y=0;
+    box.addEventListener('pointerdown',e=>{x=e.clientX;y=e.clientY});
+    box.addEventListener('pointerup',e=>{if(x===null)return;const dx=e.clientX-x,dy=e.clientY-y;x=null;
+      if(e.pointerType!=='mouse'&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){const i=tabs.findIndex(t=>t.getAttribute('aria-pressed')==='true');show((i+(dx<0?1:-1)+tabs.length)%tabs.length)}});
+  });
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');o.disconnect()}}),{threshold:.15}).observe(sec.querySelector('.tris'));
+})();
+</script>
 <section class="finder" id="finder">
   <div class="ftop"><div class="fhead">
     <h2><span class="ln"><span>Where would you</span></span><span class="ln"><span>like to live?</span></span></h2>

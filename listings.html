@@ -699,6 +699,60 @@ main .services summary{font-size:clamp(21px,2vw,30px)!important}
 main .proof dd{font-size:clamp(28px,2.6vw,40px)!important}
 main .endc .ph b{font-size:clamp(38px,4vw,56px)!important}
 .line{font-size:clamp(36px,5vw,76px)!important}
+/* trio */
+.trio{padding-bottom:clamp(40px,7vh,88px)}
+.collection.trio .opening{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 40px;flex-wrap:wrap;min-height:0;padding:calc(var(--head) + 20px) var(--pad) 28px}
+.trio .opening p{padding:0 0 6px;max-width:44ch}
+.tris{display:flex;gap:12px;padding:0 var(--pad);height:clamp(460px,calc(100vh - var(--head) - 170px),780px);height:clamp(460px,calc(100svh - var(--head) - 170px),780px)}
+.tri{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:#20302f;color:#fff;transition:flex-grow .9s var(--ease),opacity .9s,transform 1.1s var(--ease)}
+.tri.on{flex-grow:2.7}
+.tris:not(.seen) .tri{opacity:0;transform:translateY(40px)}
+.tri:nth-child(2){transition-delay:0s,.1s,.1s}.tri:nth-child(3){transition-delay:0s,.2s,.2s}
+.tri .tshots{position:absolute;inset:0;touch-action:pan-y}
+.tri .tshots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s,transform 1.6s var(--ease),filter .7s;filter:brightness(.82)}
+.tri .tshots img.on{opacity:1}
+.tri.on .tshots img{transform:scale(1.09);filter:none}
+.tri::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,18,18,.88),rgba(6,18,18,.5) 30%,rgba(6,18,18,0) 58%);pointer-events:none}
+.tri .tcap{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(18px,2.2vw,34px);pointer-events:none}
+.tri .twhere{font-size:13px;opacity:.82;margin-bottom:6px}
+.tri h3{font:400 clamp(24px,2.2vw,34px)/1.08 Caslon,serif}
+.tri.on h3{font-size:clamp(32px,3.4vw,52px)}
+.tri .tname{pointer-events:auto;font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.tri:not(.on) .tname::after{content:"";position:fixed;inset:0}
+.tri:not(.on) .tcap{position:absolute;top:0;display:flex;flex-direction:column;justify-content:flex-end}
+.tri:not(.on){transform:translateZ(0)}
+.tris:not(.seen) .tri:not(.on){transform:translateY(40px)}
+.tri .tprice{margin-top:8px;font-size:clamp(15px,1.2vw,18px);font-weight:500}
+.tri .tmore{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .8s var(--ease),opacity .4s,visibility 0s .4s}
+.tri .tmore>div{overflow:hidden}
+.tri.on .tmore{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .8s var(--ease),opacity .7s .25s}
+.tri .tin{width:clamp(290px,34vw,520px);pointer-events:auto;padding:14px 3px 3px 0}
+.tri .tdesc{font-size:15px;line-height:1.55;opacity:.86;max-width:44ch;margin:0;color:inherit}
+.tri .tfacts{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28);font-size:14px}
+.tri .tacts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:20px}
+.tri .tview{min-height:50px;padding:0 26px;background:#f4f0e8;color:#17201f;border:0}
+.tri .tmin{display:flex;gap:8px}
+.tri .tmin button{width:58px;height:44px;padding:0;border:1px solid transparent;background:none;opacity:.6;cursor:pointer;transition:opacity .3s,border-color .3s}
+.tri .tmin button[aria-pressed=true]{opacity:1;border-color:#fff}
+.tri .tmin button:hover{opacity:1}
+.tri .tmin img{width:100%;height:100%;object-fit:cover;display:block}
+.tri button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(min-width:861px){.trio .opening h2 .ln{display:inline-block;vertical-align:top;margin-right:.24em}}
+@media(max-width:860px){
+  .collection.trio .opening{flex-direction:column;align-items:flex-start;padding-top:64px}
+  .tris{flex-direction:column;height:auto;gap:12px;padding:0 var(--pad)}
+  .tri,.tri.on{flex:none;height:min(78svh,560px);min-height:440px}
+  .tri:not(.on) .tcap{top:auto}
+  .tri .tname::after{display:none}
+  .tri h3,.tri.on h3{font-size:34px}
+  .tri .tmore{grid-template-rows:1fr;opacity:1;visibility:visible}
+  .tri .tin{width:auto;padding-top:10px}
+  .tri .tshots{z-index:0}
+  .tri::after{background:linear-gradient(to top,rgba(6,18,18,.92),rgba(6,18,18,.6) 46%,rgba(6,18,18,0) 70%)}
+  .tri .tshots img{filter:none}
+  .tri .tview{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){.tri,.tri .tshots img,.tri .tmore{transition:none!important}.tris:not(.seen) .tri{opacity:1;transform:none}}
 </style><style>
 .finder[data-all]{padding-top:calc(var(--head) + clamp(32px,6vh,72px))}
 .finder h1{position:static;pointer-events:auto;will-change:auto;text-align:left;font:400 clamp(42px,7vw,116px)/1.02 Caslon,serif;letter-spacing:-.012em;margin:0}
