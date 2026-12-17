@@ -658,6 +658,47 @@ select[data-dd]{position:absolute!important;width:1px!important;height:1px!impor
 #sell .sl-ask .btn::before{background:#fff!important;opacity:.14}
 #sell .sl-ask .btn:hover span{color:#fff!important}
 @media(max-width:860px){#sell .sl-steps li{background:var(--ivory);box-shadow:0 -10px 24px rgba(60,48,28,.16)}}
+
+/* refine pass */
+.window{clip-path:none!important;background:#14201f}
+.window .pic{animation:settle 2.2s var(--ease) both}
+@keyframes settle{from{opacity:0;scale:1.07}to{opacity:1;scale:1}}
+.window .pic img,.window .pic canvas{transform:none!important}
+.shade{opacity:1!important;background:linear-gradient(to bottom,rgba(8,20,20,.62),rgba(8,20,20,0) 26%),linear-gradient(to top,rgba(8,20,20,.82),rgba(8,20,20,.42) 30%,rgba(8,20,20,0) 58%)}
+.intro{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(clamp(28px,6vh,64px) + env(safe-area-inset-bottom));z-index:4;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(24px,5vw,80px);color:#fff}
+.intro h1{position:static;text-align:left;font:400 min(7.6vw,15vh)/.98 Caslon,serif;color:#fff;text-shadow:0 2px 34px rgba(5,20,25,.35)}
+.intro .lead{position:static;text-align:left;color:#fff;animation-delay:.8s;padding-bottom:6px}
+.intro .lead p{max-width:32ch;font-size:clamp(16px,1.3vw,19px);text-wrap:balance}
+.intro .hcta{justify-content:flex-start}
+.intro .hcta .btn{color:#fff;border-color:rgba(255,255,255,.75)}
+.intro .hcta .solidbtn{background:var(--ivory);border-color:var(--ivory);color:var(--ink)}
+.intro .hcta .solidbtn::before{background:var(--ink)!important;opacity:.1}
+header:not(.solid) .head-cta .btn{color:#fff;border-color:rgba(255,255,255,.75)}
+@media(max-width:860px){
+  .intro{grid-template-columns:minmax(0,1fr);gap:16px;bottom:calc(24px + env(safe-area-inset-bottom))}
+  .intro h1{font-size:min(14.5vw,10vh)}
+  .intro .hcta{display:grid;grid-template-columns:1fr 1fr;margin-top:16px}
+  .intro .hcta .btn{min-height:50px;padding:0 10px}
+  .window .pic img,.window .pic canvas{object-position:56% 40%}
+}
+.static .stage{height:auto;min-height:0;padding:0;overflow:visible}
+.static .intro{opacity:1!important;transform:none!important;visibility:visible!important}
+.static .window{height:100vh;height:100svh;min-height:440px}
+.static .cap,.static .line{display:none}
+
+/* one calm type scale for every section */
+main section:not(.hero) h2{font-size:clamp(32px,4vw,62px)!important}
+main .finder[data-all] h1{font-size:clamp(34px,4.6vw,72px)!important}
+main .info h3{font-size:clamp(30px,3.2vw,48px)!important}
+main .quotes p{font-size:clamp(24px,2.7vw,40px)!important}
+main .sl-line{font-size:clamp(26px,3vw,46px)!important}
+main .sl-steps h3{font-size:clamp(25px,2.4vw,36px)!important}
+main .journey h3{font-size:clamp(22px,1.8vw,28px)!important}
+main .ltext h3{font-size:clamp(26px,2.5vw,40px)!important}
+main .services summary{font-size:clamp(21px,2vw,30px)!important}
+main .proof dd{font-size:clamp(28px,2.6vw,40px)!important}
+main .endc .ph b{font-size:clamp(38px,4vw,56px)!important}
+.line{font-size:clamp(36px,5vw,76px)!important}
 </style><style>
 .finder[data-all]{padding-top:calc(var(--head) + clamp(32px,6vh,72px))}
 .finder h1{position:static;pointer-events:auto;will-change:auto;text-align:left;font:400 clamp(42px,7vw,116px)/1.02 Caslon,serif;letter-spacing:-.012em;margin:0}

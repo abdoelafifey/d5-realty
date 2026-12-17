@@ -658,6 +658,47 @@ select[data-dd]{position:absolute!important;width:1px!important;height:1px!impor
 #sell .sl-ask .btn::before{background:#fff!important;opacity:.14}
 #sell .sl-ask .btn:hover span{color:#fff!important}
 @media(max-width:860px){#sell .sl-steps li{background:var(--ivory);box-shadow:0 -10px 24px rgba(60,48,28,.16)}}
+
+/* refine pass */
+.window{clip-path:none!important;background:#14201f}
+.window .pic{animation:settle 2.2s var(--ease) both}
+@keyframes settle{from{opacity:0;scale:1.07}to{opacity:1;scale:1}}
+.window .pic img,.window .pic canvas{transform:none!important}
+.shade{opacity:1!important;background:linear-gradient(to bottom,rgba(8,20,20,.62),rgba(8,20,20,0) 26%),linear-gradient(to top,rgba(8,20,20,.82),rgba(8,20,20,.42) 30%,rgba(8,20,20,0) 58%)}
+.intro{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(clamp(28px,6vh,64px) + env(safe-area-inset-bottom));z-index:4;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(24px,5vw,80px);color:#fff}
+.intro h1{position:static;text-align:left;font:400 min(7.6vw,15vh)/.98 Caslon,serif;color:#fff;text-shadow:0 2px 34px rgba(5,20,25,.35)}
+.intro .lead{position:static;text-align:left;color:#fff;animation-delay:.8s;padding-bottom:6px}
+.intro .lead p{max-width:32ch;font-size:clamp(16px,1.3vw,19px);text-wrap:balance}
+.intro .hcta{justify-content:flex-start}
+.intro .hcta .btn{color:#fff;border-color:rgba(255,255,255,.75)}
+.intro .hcta .solidbtn{background:var(--ivory);border-color:var(--ivory);color:var(--ink)}
+.intro .hcta .solidbtn::before{background:var(--ink)!important;opacity:.1}
+header:not(.solid) .head-cta .btn{color:#fff;border-color:rgba(255,255,255,.75)}
+@media(max-width:860px){
+  .intro{grid-template-columns:minmax(0,1fr);gap:16px;bottom:calc(24px + env(safe-area-inset-bottom))}
+  .intro h1{font-size:min(14.5vw,10vh)}
+  .intro .hcta{display:grid;grid-template-columns:1fr 1fr;margin-top:16px}
+  .intro .hcta .btn{min-height:50px;padding:0 10px}
+  .window .pic img,.window .pic canvas{object-position:56% 40%}
+}
+.static .stage{height:auto;min-height:0;padding:0;overflow:visible}
+.static .intro{opacity:1!important;transform:none!important;visibility:visible!important}
+.static .window{height:100vh;height:100svh;min-height:440px}
+.static .cap,.static .line{display:none}
+
+/* one calm type scale for every section */
+main section:not(.hero) h2{font-size:clamp(32px,4vw,62px)!important}
+main .finder[data-all] h1{font-size:clamp(34px,4.6vw,72px)!important}
+main .info h3{font-size:clamp(30px,3.2vw,48px)!important}
+main .quotes p{font-size:clamp(24px,2.7vw,40px)!important}
+main .sl-line{font-size:clamp(26px,3vw,46px)!important}
+main .sl-steps h3{font-size:clamp(25px,2.4vw,36px)!important}
+main .journey h3{font-size:clamp(22px,1.8vw,28px)!important}
+main .ltext h3{font-size:clamp(26px,2.5vw,40px)!important}
+main .services summary{font-size:clamp(21px,2vw,30px)!important}
+main .proof dd{font-size:clamp(28px,2.6vw,40px)!important}
+main .endc .ph b{font-size:clamp(38px,4vw,56px)!important}
+.line{font-size:clamp(36px,5vw,76px)!important}
 </style>
 </head>
 <body>
@@ -671,9 +712,11 @@ select[data-dd]{position:absolute!important;width:1px!important;height:1px!impor
 <main>
 <section class="hero" id="hero">
   <div class="stage">
+    <div class="intro" id="intro">
     <h1 id="title"><span class="ln"><span>Exceptional</span></span><span class="ln"><span style="animation-delay:.09s">Homes</span></span></h1>
     <div class="lead" id="lead"><div class="in"><p>A luxury real estate consultancy in Egypt and Dubai, since 2015.</p>
       <div class="hcta"><a class="btn solidbtn" href="#collection" style="--fill:#f4f0e8;--fill-ink:#17201f"><span>View the homes</span></a><a class="btn" href="https://wa.me/201044098577?text=Hello%20D5%20Realty%2C%20I%20would%20like%20to%20speak%20to%20an%20advisor." target="_blank" rel="noopener"><span>Speak to an advisor</span></a></div></div></div>
+    </div>
     <div class="window" id="window">
       <div class="pic" id="pic"><div class="depth" id="depth"><img id="img" crossorigin="anonymous" src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/06/8w50ujIxEfohq0FEh0din3Hoqo7nY8.jpg?c=1" alt="Living room in Marassi Celia opening onto the beach and sea" fetchpriority="high" width="1600" height="801"><canvas id="live" width="1600" height="801" aria-hidden="true"></canvas></div></div>
       <div class="scene2" id="scene2"><img id="img2" src="https://0ac72f0c.delivery.rocketcdn.me/wp-content/uploads/2025/06/wccs2QhITKfAguvOZrGevQpLsL4dWf-scaled.jpg" alt="Terrace at Marassi Celia looking over palms to the sea" width="1600" height="802"></div>
@@ -954,12 +997,12 @@ void main(){
 
   function draw(){
     if(!m)return;
-    if(m.isStatic){header.classList.toggle('solid',scrollY>10);header.style.color='';cap.classList.add('on');cap.style.visibility='visible';pic.style.transform='';return}
+    if(m.isStatic){header.classList.toggle('solid',scrollY>innerHeight-90);header.style.color=scrollY>innerHeight-90?'':'#fff';cap.classList.add('on');cap.style.visibility='visible';pic.style.transform='';return}
     const track=hero.offsetHeight-m.vh;
     const raw=clamp(scrollY/track);
-    const p=ease(clamp(raw/.3));               /* window opens */
-    const walk=ease(clamp((raw-.3)/.3));       /* walk towards the sea */
-    const out=ease(clamp((raw-.52)/.14));      /* step out onto the terrace */
+    const p=1;                                  /* the view is open from the first screen */
+    const walk=ease(clamp((raw-.06)/.44));       /* walk towards the sea */
+    const out=ease(clamp((raw-.38)/.18));      /* step out onto the terrace */
     win.style.setProperty('--t',(m.top*(1-p))+'px');
     win.style.setProperty('--s',(m.side*(1-p))+'px');
     pic.style.setProperty('--y',(m.top*(1-p))+'px');
@@ -971,21 +1014,18 @@ void main(){
     pic.style.transformOrigin=((W-1600*k)*.5+835*k)+'px '+((H-801*k)*.3+360*k)+'px';
     pic.style.transform=walk?`scale(${1+.42*walk})`:'';
     scene2.style.opacity=out;
-    scene2.style.setProperty('--z2',1.18-.18*ease(clamp((raw-.52)/.4)));
+    scene2.style.setProperty('--z2',1.18-.18*ease(clamp((raw-.38)/.5)));
 
-    /* headline travels with the window, so no gap opens between them */
-    title.style.transform=`translateY(${m.dy*p}px) scale(${1+(m.scale*1.3-1)*p})`;
-    const phone=m.vw<=860;
-    title.style.opacity=1-clamp((p-(phone?.15:.4))/(phone?.25:.35));
-    mark.style.opacity=clamp((p-.75)/.2);
-    nav.style.opacity=1-clamp(raw/.07);
-    nav.style.visibility=raw>.07?'hidden':'';
-    lead.firstElementChild.style.setProperty('--o',1-clamp(raw/.06));
-    lead.firstElementChild.style.visibility=raw>.06?'hidden':'';
+    /* the headline lifts away as you walk in */
+    const gone=clamp((raw-.04)/.2), intro=$('intro');
+    intro.style.opacity=1-gone;
+    intro.style.transform=`translateY(${-60*gone}px)`;
+    intro.style.visibility=gone>=1?'hidden':'';
+    mark.style.opacity=0; nav.style.opacity=1; nav.style.visibility='';
 
-    line.classList.toggle('on',raw>.62&&raw<.8);
-    line.style.opacity=1-clamp((raw-.78)/.04);
-    const c=raw>.82;
+    line.classList.toggle('on',raw>.5&&raw<.76);
+    line.style.opacity=1-clamp((raw-.74)/.04);
+    const c=raw>.79;
     cap.classList.toggle('on',c);
     cap.style.visibility=c?'visible':'hidden';
     cap.style.opacity=1;cap.style.transform='none';
@@ -993,7 +1033,7 @@ void main(){
 
     const past=scrollY>track&&cap.getBoundingClientRect().top<header.offsetHeight+8;
     header.classList.toggle('solid',past);
-    header.style.color=(!past&&p>.9)?'#fff':'';
+    header.style.color=past?'':'#fff';
     if(past){nav.style.opacity=1;nav.style.visibility='';mark.style.opacity=0}
     live.wanted=out<1&&!past;
   }
@@ -1174,6 +1214,12 @@ void main(){
     a.href='https://wa.me/201044098577?text='+encodeURIComponent(`Hello D5 Realty, please send me the price list for ${b.dataset.n} projects in ${l.dataset.l}.`);
   }
   lists.forEach(l=>l.addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(b)}));
+  lists.forEach(l=>{
+    let wait=0;
+    l.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('button');clearTimeout(wait);if(b)wait=setTimeout(()=>choose(b),60)});
+    l.addEventListener('pointerleave',()=>clearTimeout(wait));
+    l.addEventListener('focusin',e=>{const b=e.target.closest('button');if(b)choose(b)});
+  });
   tabs.forEach(t=>t.addEventListener('click',()=>{
     tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));
     lists.forEach(l=>l.hidden=l.dataset.c!==t.dataset.c);
